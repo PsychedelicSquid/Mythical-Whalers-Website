@@ -27,7 +27,7 @@
   },
   "traits.Cook": {
     "name": "Cook",
-    "description": "Reduces crew food consumption by 1",
+    "description": "Reduces crew food consumption by 1; minimum 1 a day",
     "modifiers": {},
     "max_level": 3,
     "offered_at_level_up": true,

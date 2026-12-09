@@ -22,6 +22,7 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/charm/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/cleave/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/earth-shatter/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/abilities/explode/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/eye-beam/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/fear/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/fire-ball/</loc></url>
@@ -48,6 +49,7 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/resurrect/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/sanctuary/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/shock/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/abilities/smash/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/sting/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/stormpearl/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/throw-harpoon/</loc></url>
@@ -169,6 +171,12 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/cargo/titan-blubber/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/cargo/tough-hide/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/cargo/zypher-blubber/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/chests/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/chests/gold-chest/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/chests/gold-sea-chest/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/chests/rare-chest/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/chests/sea-chest/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/chests/wood-chest/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/consumables/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/consumables/berserker-elixir/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/consumables/blue-mushroom/</loc></url>

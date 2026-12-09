@@ -104,12 +104,29 @@ The Wiki is generated. Nothing under `/wiki/` is written by hand.
 - **Locations are not in the Bestiary,** so the rule is the extract's own
   (`build_locations`): a class in the game's `locations.py` is published if
   its window is the market window (`gui.Location`), or if a published faction
-  lists it among its `sites`. Huts, nests, ruins, chests, gathering spots and
-  the tutorial stay out. A location's page shows the scene its window shows,
+  lists it among its `sites`. Huts, nests, ruins, gathering spots and the
+  tutorial stay out. A location's page shows the scene its window shows,
   what it sells at each status, what it buys and who is for hire there. A
   recruit the game picks with `random.choice` (the Pirate Tavern's second) is
   shown as the list it is picked from, under "AND ONE OF" (Joel,
   25 November 2026).
+- **Chests have pages** (Joel, 9 December 2026), by a rule that is the
+  extract's own too (`build_chests`): a class in the game's `locations.py`
+  that descends from `Chest` is published if its `get_item` draws from the
+  lists `Chest` keeps for each tier (`common_items`, `rare_items`,
+  `epic_items`, `mythical_items`). `SeaCrate` stays out: it holds only gold
+  and food. A chest's page shows the bag it gives ("HALF THE TIME") and, under
+  "OTHERWISE ONE OF", each tier with its chance and its items. The chances are
+  read from `get_item` and `roll_item`, and only while those are written the
+  way `Chest` writes them now: any other shape stops the extract. The page
+  does not say that one Rare Chest in four is a Mimic.
+- **An item's page says where the item is got:** SOLD AT, BREWED FROM,
+  DROPPED BY, and since 9 December 2026 BREWED AT (every location with a
+  cauldron, on a brew's page and on its ingredient's) and FOUND IN (the chests
+  that can hold it). The extract stops if a location's `brews` is ever
+  anything but `items.brews`, because BREWED AT shows every cauldron brewing
+  every recipe. There is no Brewing category: Joel decided against one on
+  9 December 2026, because the item's own page shows it.
 - **An unfinished mob or item is left out by a row in `WIKI_UNFINISHED`**
   (`builder/config.py`), even though the Bestiary shows it. Joel had
   `CorruptedTentacle` left out on 25 November 2026: it has no sprite of its

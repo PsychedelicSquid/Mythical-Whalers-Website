@@ -1,7 +1,7 @@
 {
   "abilities.Arrow": {
     "name": "Arrow",
-    "description": "Fire an arrow at an enemy.",
+    "description": "Fire an arrow. Scales with Luck.",
     "type": "ranged",
     "damage_type": "",
     "base_stats": {
@@ -63,7 +63,7 @@
   },
   "abilities.Boomerang": {
     "name": "Boomerang",
-    "description": "Throw a boomerang that bounces between enemies.",
+    "description": "Bounces between enemies. Scales with Luck.",
     "type": "ranged",
     "damage_type": "",
     "base_stats": {
@@ -103,7 +103,7 @@
   },
   "abilities.Bullet": {
     "name": "Bullet",
-    "description": "Fire a bullet at an enemy.",
+    "description": "Fire a bullet. Scales with Luck.",
     "type": "ranged",
     "damage_type": "",
     "base_stats": {
@@ -187,6 +187,21 @@
       "effects.Stunned"
     ],
     "image": "abilities/images/earth_shatter.png"
+  },
+  "abilities.Explode": {
+    "name": "Explode",
+    "description": "Burst, damaging everything adjacent. Kills the user. Also explodes on death.",
+    "type": "melee",
+    "damage_type": "",
+    "base_stats": {
+      "damage": 3
+    },
+    "stamina_cost": 1,
+    "mana_cost": 0,
+    "status_effects": [
+      "effects.Poisoned"
+    ],
+    "image": "abilities/images/explode.png"
   },
   "abilities.EyeBeam": {
     "name": "Eye Beam",
@@ -299,7 +314,7 @@
   },
   "abilities.FrostBreath": {
     "name": "Frost Breath",
-    "description": "Exhale ice in a cone, freezing enemies. Scales with Will.",
+    "description": "Exhale ice in a cone, freezing everyone in it. Scales with Will.",
     "type": "magic",
     "damage_type": "ice",
     "base_stats": {
@@ -344,7 +359,7 @@
   },
   "abilities.Heal": {
     "name": "Heal",
-    "description": "Restore an ally's health.",
+    "description": "Heal an ally. Scales with Will.",
     "type": "magic",
     "damage_type": "",
     "base_stats": {
@@ -567,6 +582,20 @@
     "status_effects": [],
     "image": "abilities/images/Shock.png"
   },
+  "abilities.Smash": {
+    "name": "Smash",
+    "description": "Physical damage. Knocks the target back one tile. Scales with Strength.",
+    "type": "melee",
+    "damage_type": "",
+    "base_stats": {
+      "damage": 0,
+      "piercing": 0
+    },
+    "stamina_cost": 1,
+    "mana_cost": 0,
+    "status_effects": [],
+    "image": "abilities/images/fist.png"
+  },
   "abilities.Sting": {
     "name": "Sting",
     "description": "Physical damage. Poisons the target. Scales with Strength.",
@@ -685,7 +714,7 @@
   },
   "abilities.Whirlwind": {
     "name": "Whirlwind",
-    "description": "Spin and strike every adjacent tile. Scales with Strength.",
+    "description": "Spin and strike all adjacent enemies. Scales with Strength.",
     "type": "melee",
     "damage_type": "",
     "base_stats": {

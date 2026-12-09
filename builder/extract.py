@@ -346,6 +346,17 @@ def parent_with_init(module, class_name):
     return None
 
 
+def method_of(module, class_name, method_name):
+    """The method an instance of the class runs under that name: its own, or the nearest parent's."""
+    chain = parents_first(module, class_name)
+    chain.reverse()
+    for name in chain:
+        method = module["classes"][name]["methods"].get(method_name)
+        if method is not None:
+            return method
+    return None
+
+
 def self_attribute(node):
     """The name x when node is self.x, else None."""
     if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == "self":
@@ -785,6 +796,15 @@ def refs_in(value):
     return found
 
 
+def brew_recipes(modules):
+    """items.brews as the reader works it out: {ingredient: brew}. None when items.py has no such table."""
+    module = modules["items"]
+    if "brews" not in module["values"]:
+        return None
+    context = {"modules": modules, "module": module, "attrs": {}, "locals": {}}
+    return evaluate(module["values"]["brews"], context)
+
+
 def build_items(modules, rules, report, problems):
     module = modules["items"]
     records = {}
@@ -843,11 +863,10 @@ def build_items(modules, rules, report, problems):
         }
 
     # items.brews: what an elixir vendor's cauldron turns each creature drop into.
-    if "brews" not in module["values"]:
+    recipes = brew_recipes(modules)
+    if recipes is None:
         problems.append("items.py no longer defines brews")
         return records
-    context = {"modules": modules, "module": module, "attrs": {}, "locals": {}}
-    recipes = evaluate(module["values"]["brews"], context)
     if not isinstance(recipes, dict) or is_unknown(recipes):
         problems.append("items.py: could not read brews")
         return records
@@ -1064,19 +1083,35 @@ def build_factions(modules, rules, mob_records, problems):
     return records
 
 
+def map_picture(attrs, module, class_name, problems):
+    """What a location is drawn with on the map, and whether it is a four-frame strip or one picture."""
+    strip = False
+    animations = attrs.get("animations")
+    if isinstance(animations, dict) and "idle" in animations:
+        drawn = picture(animations, "idle", module, class_name, problems)
+        strip = True
+    else:
+        drawn = picture(attrs, "image", module, class_name, problems)
+    if drawn == "":
+        problems.append("%s: has no picture" % where(module, class_name))
+    return drawn, strip
+
+
 def build_locations(modules, faction_records, problems):
     """The places a crew trades at, and the sites a faction's crews point out.
 
     The Bestiary has no tab for locations, so the rule is the extract's own: a
     location is published if its window is the market window (gui.Location),
     or if a published faction lists it among its sites. That leaves out the
-    huts, nests, ruins, chests and gathering spots, and the tutorial.
+    huts, nests, ruins and gathering spots, and the tutorial. Chests have a
+    rule of their own (build_chests).
     """
     module = modules["locations"]
     sites = {}
     for key in faction_records:
         for site in faction_records[key]["sites"]:
             sites[site.split(".")[1]] = True
+    recipes = brew_recipes(modules)
 
     records = {}
     for name in module["order"]:
@@ -1091,16 +1126,7 @@ def build_locations(modules, faction_records, problems):
         if description.strip().lower() == display.lower():
             description = ""
 
-        # What it is drawn with on the map: a four-frame strip, or one picture.
-        strip = False
-        animations = attrs.get("animations")
-        if isinstance(animations, dict) and "idle" in animations:
-            drawn = picture(animations, "idle", module, name, problems)
-            strip = True
-        else:
-            drawn = picture(attrs, "image", module, name, problems)
-        if drawn == "":
-            problems.append("%s: has no picture" % where(module, name))
+        drawn, strip = map_picture(attrs, module, name, problems)
 
         # What it sells. A faction's place lists its wares in tiers, one for
         # each status the buyer must hold (items.stock); an elixir vendor has
@@ -1127,6 +1153,14 @@ def build_locations(modules, faction_records, problems):
                     if found not in hires:
                         hires.append(found)
 
+        # The game gives every cauldron items.brews itself, so each one brews
+        # every recipe. An item's page names every place with a cauldron under
+        # BREWED AT, so a place with recipes of its own is reported.
+        brews = attrs.get("brews")
+        if brews is not None and brews != recipes:
+            problems.append("%s: 'brews' is not items.brews, and the Wiki shows every cauldron brewing every recipe"
+                            % where(module, name))
+
         records["locations." + name] = {
             "name": display,
             "description": description,
@@ -1135,9 +1169,236 @@ def build_locations(modules, faction_records, problems):
             "buys": published(attrs, "buying", "", module, name, problems),
             "hires": hires,
             "hires_one_of": hires_one_of,
-            "brews": attrs.get("brews") is not None,
+            "brews": brews is not None,
             "currency": published(attrs, "currency", "gold", module, name, problems),
             "scene": picture(attrs, "scene", module, name, problems),
+            "image": drawn,
+            "strip": strip,
+        }
+    return records
+
+
+def random_arguments(node, function, module):
+    """The arguments when node is the call random.<function>(...), else None."""
+    if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute) or node.func.attr != function:
+        return None
+    owner = node.func.value
+    if not isinstance(owner, ast.Name) or module["aliases"].get(owner.id) != "random":
+        return None
+    return node.args
+
+
+def whole_number(node):
+    """The number when node is a plain whole number, else None."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
+        return node.value
+    return None
+
+
+def drawn_list(statements, kept, module):
+    """The x_items when a branch of get_item is the one line `<kept> = random.choice(self.x_items)`, else None."""
+    if len(statements) != 1 or not isinstance(statements[0], ast.Assign):
+        return None
+    targets = statements[0].targets
+    if len(targets) != 1 or not isinstance(targets[0], ast.Name) or targets[0].id != kept:
+        return None
+    arguments = random_arguments(statements[0].value, "choice", module)
+    if arguments is None or len(arguments) != 1:
+        return None
+    name = self_attribute(arguments[0])
+    if name is None or not name.endswith("_items"):
+        return None
+    return name
+
+
+def roll_chain(method, module):
+    """[(list name, chance out of 100)] for a get_item written as chest_tiers describes, else None."""
+    body = method.body
+    if len(body) != 3 or not isinstance(body[0], ast.Assign) or not isinstance(body[1], ast.If):
+        return None
+    if not isinstance(body[2], ast.Return) or len(body[0].targets) != 1:
+        return None
+    roll = body[0].targets[0]
+    sides = random_arguments(body[0].value, "randint", module)
+    if not isinstance(roll, ast.Name) or sides is None or len(sides) != 2:
+        return None
+    if whole_number(sides[0]) != 1 or whole_number(sides[1]) != 100:
+        return None
+    # return item()
+    built = body[2].value
+    if not isinstance(built, ast.Call) or not isinstance(built.func, ast.Name) or built.args or built.keywords:
+        return None
+    kept = built.func.id
+
+    found = []
+    used = 0
+    branch = body[1]
+    while branch is not None:
+        # if roll <= 80: item = random.choice(self.common_items)
+        test = branch.test
+        if not isinstance(test, ast.Compare) or len(test.ops) != 1 or not isinstance(test.ops[0], ast.LtE):
+            return None
+        if not isinstance(test.left, ast.Name) or test.left.id != roll.id:
+            return None
+        limit = whole_number(test.comparators[0])
+        drawn = drawn_list(branch.body, kept, module)
+        if limit is None or drawn is None or limit <= used or limit >= 100:
+            return None
+        found.append((drawn, limit - used))
+        used = limit
+        if len(branch.orelse) == 1 and isinstance(branch.orelse[0], ast.If):
+            branch = branch.orelse[0]
+        else:
+            # else: item = random.choice(self.epic_items)
+            drawn = drawn_list(branch.orelse, kept, module)
+            if drawn is None:
+                return None
+            found.append((drawn, 100 - used))
+            branch = None
+    return found
+
+
+def chest_tiers(module, class_name, attrs, problems):
+    """What a chest's get_item can give: [{"tier", "chance", "items"}], in the game's order.
+
+    Chest keeps a list of items for each tier (common_items, rare_items, ...),
+    and get_item picks the tier with one roll of 1 to 100:
+
+        roll = random.randint(1, 100)
+        if roll <= 80:
+            item = random.choice(self.common_items)
+        elif roll <= 98:
+            item = random.choice(self.rare_items)
+        else:
+            item = random.choice(self.epic_items)
+        return item()
+
+    Returns [] for a chest whose get_item names none of those lists (the Sea
+    Crate draws from its own item_pool). One that names them in any other
+    shape is reported, because its chances could only be guessed.
+    """
+    method = method_of(module, class_name, "get_item")
+    names_a_tier = False
+    if method is not None:
+        for node in ast.walk(method):
+            name = self_attribute(node)
+            if name is not None and name.endswith("_items"):
+                names_a_tier = True
+    if not names_a_tier:
+        return []
+
+    chain = roll_chain(method, module)
+    if chain is None:
+        problems.append("%s.py line %d (class %s): get_item does not pick a tier the way the reader follows"
+                        % (module["name"], method.lineno, class_name))
+        return []
+    tiers = []
+    for list_name, chance in chain:
+        held = named(published(attrs, list_name, [], module, class_name, problems), list_name,
+                     module, class_name, problems)
+        if not held:
+            problems.append("%s: '%s' holds no items" % (where(module, class_name), list_name))
+        tiers.append({"tier": list_name[:-len("_items")], "chance": chance, "items": held})
+    return tiers
+
+
+def bag_roll(method, module):
+    """The N when roll_item is written as Chest writes it, else None.
+
+        if random.randint(1, N) == 1:
+            low, high = self.bag_range
+            return self.bag(random.randint(low, high))
+        return self.get_item()
+
+    Written so, a chest gives its bag one time in N, with an amount rolled
+    between the two numbers of bag_range, and get_item's item every other time.
+    """
+    body = method.body
+    if len(body) != 2 or not isinstance(body[0], ast.If) or body[0].orelse:
+        return None
+    test = body[0].test
+    if not isinstance(test, ast.Compare) or len(test.ops) != 1 or not isinstance(test.ops[0], ast.Eq):
+        return None
+    sides = random_arguments(test.left, "randint", module)
+    if sides is None or len(sides) != 2 or whole_number(sides[0]) != 1 or whole_number(test.comparators[0]) != 1:
+        return None
+    # The other three lines hold nothing to read. They only have to be these.
+    lines = []
+    for statement in body[0].body + [body[1]]:
+        lines.append(ast.unparse(statement))
+    if lines != ["low, high = self.bag_range", "return self.bag(random.randint(low, high))",
+                 "return self.get_item()"]:
+        return None
+    return whole_number(sides[1])
+
+
+def chest_bag(modules, module, class_name, attrs, problems):
+    """The bag a chest gives in place of an item: how often, how much, and of what.
+
+    How often is read from roll_item (bag_roll), how much from bag_range, and
+    the class in bag says what it is an amount of: its loot names gold or gems.
+    The class itself is not named in the record. The Bestiary hides both bags,
+    so neither has a record of its own.
+    """
+    bag = {"one_in": 0, "low": 0, "high": 0, "resource": ""}
+
+    one_in = None
+    method = method_of(module, class_name, "roll_item")
+    if method is not None:
+        one_in = bag_roll(method, module)
+    if one_in is None or one_in < 1:
+        problems.append("%s: roll_item does not give the bag the way the reader follows"
+                        % where(module, class_name))
+    else:
+        bag["one_in"] = one_in
+
+    amounts = published(attrs, "bag_range", [], module, class_name, problems)
+    if len(amounts) == 2 and isinstance(amounts[0], int) and isinstance(amounts[1], int):
+        bag["low"] = amounts[0]
+        bag["high"] = amounts[1]
+    else:
+        problems.append("%s: 'bag_range' is not a pair of whole numbers" % where(module, class_name))
+
+    holder = reference(attrs, "bag", module, class_name, problems)
+    if holder:
+        source, name = holder.split(".")
+        # self.loot = ("gold", amount): the name of a resource, and the amount
+        # the bag is built with, a bare name the reader has no value for.
+        loot = read_instance(modules, modules[source], name).get("loot")
+        if isinstance(loot, list) and len(loot) == 2 and isinstance(loot[0], str):
+            if isinstance(loot[1], dict) and loot[1].get("unknown", "").isidentifier():
+                bag["resource"] = loot[0]
+    if bag["resource"] == "":
+        problems.append("%s: could not read what its bag holds" % where(module, class_name))
+    return bag
+
+
+def build_chests(modules, problems):
+    """The chests a crew opens, and what each can hold.
+
+    Chests are not in the Bestiary either, so this rule is the extract's own
+    too: a class in locations.py that descends from Chest is published if its
+    get_item draws from the lists Chest keeps for each tier. That leaves out
+    the Sea Crate, which holds only gold and food.
+    """
+    module = modules["locations"]
+    records = {}
+    if "Chest" not in module["classes"]:
+        problems.append("locations.py no longer has a class named Chest")
+        return records
+
+    for name in module["order"]:
+        if not descends_from(module, name, "Chest"):
+            continue
+        attrs = read_instance(modules, module, name)
+        holds = chest_tiers(module, name, attrs, problems)
+        if not holds:
+            continue
+        drawn, strip = map_picture(attrs, module, name, problems)
+        records["locations." + name] = {
+            "name": add_spaces(name),
+            "bag": chest_bag(modules, module, name, attrs, problems),
+            "holds": holds,
             "image": drawn,
             "strip": strip,
         }
@@ -1256,12 +1517,7 @@ def changes_to(modules, built, owner, problems):
 def setup_changes(modules, module, class_name, attrs, ability, problems):
     """An item's ability as its setup_ability method leaves it: built, with the changes kept on it."""
     built = {"ref": ability}
-    chain = parents_first(module, class_name)
-    chain.reverse()
-    method = None
-    for name in chain:
-        if method is None:
-            method = module["classes"][name]["methods"].get("setup_ability")
+    method = method_of(module, class_name, "setup_ability")
     if method is None or len(method.args.args) != 2:
         return built
 
@@ -1372,6 +1628,7 @@ def read_game(problems):
     mobs = build_mobs(modules, rules, traits, problems)
     factions = build_factions(modules, rules, mobs, problems)
     locations = build_locations(modules, factions, problems)
+    chests = build_chests(modules, problems)
 
     wanted_abilities = []
     for key in items:
@@ -1395,7 +1652,7 @@ def read_game(problems):
             for found in mobs[key]["ability_changes"][changed].get("status_effects", []):
                 wanted_effects.append(found)
     effects = build_effects(modules, sorted_unique(wanted_effects), problems)
-    check_references(modules, [items, traits, mobs, factions, locations, abilities, effects], problems)
+    check_references(modules, [items, traits, mobs, factions, locations, chests, abilities, effects], problems)
 
     constants = modules["constants"]
     meta = {"version": "", "storm_interval": 0}
@@ -1425,6 +1682,7 @@ def read_game(problems):
         "mobs.json": mobs,
         "factions.json": factions,
         "locations.json": locations,
+        "chests.json": chests,
         "abilities.json": abilities,
         "effects.json": effects,
         "meta.json": meta,
@@ -1505,9 +1763,9 @@ def extract(problems):
         tabs[tab] = tabs.get(tab, 0) + 1
     lines.append("mobs %d %s" % (len(data["mobs.json"]), json.dumps(counts, sort_keys=True)))
     lines.append("items %d %s" % (len(data["items.json"]), json.dumps(tabs, sort_keys=True)))
-    lines.append("traits %d, abilities %d, status effects %d, factions %d, locations %d"
-                 % (len(data["traits.json"]), len(data["abilities.json"]),
-                    len(data["effects.json"]), len(data["factions.json"]), len(data["locations.json"])))
+    lines.append("traits %d, abilities %d, status effects %d, factions %d, locations %d, chests %d"
+                 % (len(data["traits.json"]), len(data["abilities.json"]), len(data["effects.json"]),
+                    len(data["factions.json"]), len(data["locations.json"]), len(data["chests.json"])))
     lines.append("%d mobs have no description; %d items have a description that only repeats their name"
                  % (len(report["mobs_without_description"]), len(report["placeholder_descriptions"])))
     return lines

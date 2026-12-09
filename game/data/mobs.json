@@ -32,8 +32,8 @@
       }
     },
     "drops": [
-      "items.Ivory",
-      "items.Ivory",
+      "items.Tentacle",
+      "items.Tentacle",
       "items.Blubber"
     ],
     "drop_chance": 0.5,
@@ -323,7 +323,7 @@
     "hire_cost": 65,
     "innate_traits": [
       {
-        "trait": "traits.Marksman",
+        "trait": "traits.Strong",
         "level": 1
       }
     ],
@@ -331,21 +331,21 @@
       "common": [
         "traits.Strong",
         "traits.Agile",
-        "traits.Marksman"
+        "traits.Bloodlust"
       ],
       "uncommon": [
         "traits.Hearty",
         "traits.Willful",
         "traits.Heroic",
-        "traits.Steady",
-        "traits.Bloodlust"
+        "traits.StoneSkin",
+        "traits.Marksman"
       ],
       "rare": [
         "traits.Lucky",
         "traits.EagleEye",
         "traits.Navigator",
         "traits.Optimist",
-        "traits.StoneSkin"
+        "traits.Steady"
       ],
       "legendary": [
         "traits.Wisdom",
@@ -670,7 +670,7 @@
       "Goliath",
       "Brawn"
     ],
-    "hire_cost": 90,
+    "hire_cost": 70,
     "innate_traits": [
       {
         "trait": "traits.Glutton",
@@ -1007,7 +1007,6 @@
     ],
     "ability_changes": {},
     "drops": [
-      "items.Blubber",
       "items.Blubber",
       "items.ZypherBlubber"
     ],
@@ -2159,26 +2158,20 @@
     "stats": {
       "max_hp": 4,
       "armor": 0,
-      "max_mana": 8,
+      "max_mana": 2,
       "will": 1,
       "strength": 1,
       "luck": 3,
-      "max_stamina": 1,
+      "max_stamina": 2,
       "speed": 3
     },
     "immunities": [],
     "abilities": [
       "abilities.Move",
       "abilities.Melee",
-      "abilities.PoisonBurst"
+      "abilities.Explode"
     ],
-    "ability_changes": {
-      "abilities.PoisonBurst": {
-        "base_stats": {
-          "range": 5
-        }
-      }
-    },
+    "ability_changes": {},
     "drops": [
       "items.Silk"
     ],
@@ -3087,7 +3080,7 @@
     "immunities": [],
     "abilities": [
       "abilities.Move",
-      "abilities.Melee"
+      "abilities.Smash"
     ],
     "ability_changes": {},
     "drops": [],
@@ -3165,7 +3158,7 @@
     "immunities": [],
     "abilities": [
       "abilities.Move",
-      "abilities.Melee"
+      "abilities.Smash"
     ],
     "ability_changes": {},
     "drops": [],

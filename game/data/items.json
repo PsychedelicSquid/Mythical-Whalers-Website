@@ -171,6 +171,7 @@
     "arms": "one_handed",
     "description": "A dwarven steel axe. Splits skulls as easily as logs.",
     "modifiers": {
+      "armor": 1,
       "strength": 4
     },
     "cost": 30,
@@ -190,11 +191,12 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
+      "armor": 1,
       "strength": 3
     },
     "cost": 17,
     "resource": "gold",
-    "ability": "abilities.Melee",
+    "ability": "abilities.Smash",
     "ability_changes": {},
     "grants_trait": "",
     "cures": "",
@@ -209,6 +211,7 @@
     "arms": "two_handed",
     "description": "A great axe, heavy enough to demand both hands",
     "modifiers": {
+      "armor": 2,
       "strength": 6
     },
     "cost": 85,
@@ -534,6 +537,7 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
+      "armor": 1,
       "strength": 3
     },
     "cost": 23,
@@ -553,6 +557,7 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
+      "armor": 1,
       "strength": 3
     },
     "cost": 15,
@@ -618,6 +623,7 @@
     "arms": "one_handed",
     "description": "A sailor's blade, broad and brutal up close",
     "modifiers": {
+      "armor": 1,
       "strength": 4
     },
     "cost": 30,
@@ -637,6 +643,7 @@
     "arms": "one_handed",
     "description": "Ceremonial Dagger",
     "modifiers": {
+      "armor": 1,
       "strength": 1,
       "piercing": 6
     },
@@ -1231,6 +1238,7 @@
     "arms": "one_handed",
     "description": "A Fae blade, grown rather than forged. Light as a leaf.",
     "modifiers": {
+      "armor": 1,
       "strength": 4,
       "speed": 1
     },
@@ -1278,7 +1286,7 @@
     "grants_trait": "",
     "cures": "",
     "brews_into": "items.TonicTemperance",
-    "image": "items/cargo/fermented_blubber_barrel.png"
+    "image": "items/cargo/fermented_blubber.png"
   },
   "items.FinCutter": {
     "name": "Fin Cutter",
@@ -1288,6 +1296,7 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
+      "armor": 1,
       "strength": 3
     },
     "cost": 17,
@@ -1341,6 +1350,7 @@
     "arms": "two_handed",
     "description": "A knapped point lashed to a long shaft. Reach beats raw power.",
     "modifiers": {
+      "armor": 2,
       "strength": 1
     },
     "cost": 20,
@@ -1515,6 +1525,7 @@
     "arms": "two_handed",
     "description": "",
     "modifiers": {
+      "armor": 2,
       "strength": 5
     },
     "cost": 70,
@@ -1719,10 +1730,11 @@
     "type": "garb",
     "slot": "chest",
     "arms": "",
-    "description": "Layered plates that trade finesse for protection",
+    "description": "Layered steel plates",
     "modifiers": {
-      "armor": 6,
-      "luck": -1
+      "armor": 3,
+      "will": 1,
+      "strength": 1
     },
     "cost": 85,
     "resource": "gold",
@@ -1741,7 +1753,9 @@
     "arms": "",
     "description": "A steel helmet",
     "modifiers": {
-      "armor": 5
+      "armor": 3,
+      "will": 1,
+      "strength": 1
     },
     "cost": 85,
     "resource": "gold",
@@ -1837,6 +1851,7 @@
     "arms": "two_handed",
     "description": "",
     "modifiers": {
+      "armor": 2,
       "strength": 6
     },
     "cost": 100,
@@ -2117,6 +2132,7 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
+      "armor": 1,
       "strength": 3
     },
     "cost": 25,
@@ -2471,6 +2487,7 @@
     "arms": "one_handed",
     "description": "A giant rat's claws, strapped over the knuckles.",
     "modifiers": {
+      "armor": 1,
       "strength": 2,
       "piercing": 2
     },
@@ -2544,6 +2561,7 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
+      "armor": 1,
       "strength": 2,
       "piercing": 1
     },
@@ -2648,6 +2666,7 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
+      "armor": 1,
       "strength": 6,
       "piercing": 6
     },
@@ -2747,6 +2766,7 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
+      "armor": 1,
       "strength": 3
     },
     "cost": 10,
@@ -2918,6 +2938,7 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
+      "armor": 1,
       "strength": 1,
       "piercing": 1
     },
@@ -3188,6 +3209,7 @@
     "arms": "one_handed",
     "description": "A reliable steel blade, sharpened on both edges",
     "modifiers": {
+      "armor": 1,
       "strength": 3
     },
     "cost": 23,
@@ -3326,6 +3348,7 @@
     "arms": "two_handed",
     "description": "",
     "modifiers": {
+      "armor": 2,
       "strength": 2,
       "piercing": 2
     },
@@ -3427,11 +3450,12 @@
     "arms": "two_handed",
     "description": "A massive bludgeon. No finesse, just overwhelming force.",
     "modifiers": {
+      "armor": 2,
       "strength": 8
     },
     "cost": 200,
     "resource": "gold",
-    "ability": "abilities.Cleave",
+    "ability": "abilities.Smash",
     "ability_changes": {},
     "grants_trait": "",
     "cures": "",
@@ -3446,6 +3470,7 @@
     "arms": "two_handed",
     "description": "",
     "modifiers": {
+      "armor": 2,
       "strength": 6
     },
     "cost": 110,
@@ -3525,6 +3550,7 @@
     "arms": "one_handed",
     "description": "A sword carved from hardwood.",
     "modifiers": {
+      "armor": 1,
       "strength": 2
     },
     "cost": 5,

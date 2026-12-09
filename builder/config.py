@@ -68,6 +68,8 @@ WIKI_CATEGORIES = [
      "intro": "The powers of the Shrouded Seas."},
     {"key": "locations", "title": "Locations", "source": "locations", "enabled": True,
      "intro": "Where a crew trades, hires and brews."},
+    {"key": "chests", "title": "Chests", "source": "chests", "enabled": True,
+     "intro": "What each one can hold."},
 ]
 
 # How the Wiki's front page groups the categories.
@@ -75,7 +77,7 @@ WIKI_GROUPS = [
     {"title": "Bestiary", "keys": ["crewmates", "mobs"]},
     {"title": "Gear", "keys": ["weapons", "armor", "consumables", "cargo", "ship-upgrades"]},
     {"title": "Crew and combat", "keys": ["traits", "abilities", "status-effects"]},
-    {"title": "The world", "keys": ["factions", "locations"]},
+    {"title": "The world", "keys": ["factions", "locations", "chests"]},
 ]
 
 # The entry whose picture stands for each category on its tile. A category
@@ -93,6 +95,7 @@ WIKI_TILE_PICTURES = {
     "status-effects": "effects.Burning",
     "factions": "factions.Selkie",
     "locations": "locations.WhalingPort",
+    "chests": "locations.GoldSeaChest",
 }
 
 # The order a race's level-up traits are listed in (traits.TIER_WEIGHTS).
@@ -107,7 +110,7 @@ WIKI_NAMES = {
 
 # Mobs and items the in-game Bestiary shows that the Wiki leaves out because
 # they are not finished. CorruptedTentacle has no sprite of its own: the game
-# assembles it from pieces in mobs/corrupted_kraken_roughs, and the icon of its
+# assembles it from pieces in mobs/mobs/corrupted_tentacle, and the icon of its
 # ability, Grab, is a placeholder (Joel, 25 November 2026). Remove its row when
 # the game gives it finished art.
 WIKI_UNFINISHED = ["mobs.CorruptedTentacle"]

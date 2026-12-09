@@ -148,8 +148,10 @@ img { max-width: 100%; height: auto; }
 }
 @keyframes strip { to { background-position-x: calc(var(--w) * var(--zoom, 1) * -4px * var(--px)); } }
 
-/* A small icon, such as a status effect's, at the site's pixel size. */
-.mini { flex: none; width: calc(var(--w) * 1px * var(--px)); height: auto; }
+/* A small picture, such as a status effect's icon, at the site's pixel size.
+   --w is its real width. --zoom enlarges it, as it does a sprite: a chest on
+   land is one picture, drawn as large as a chest at sea. */
+.mini { flex: none; width: calc(var(--w) * var(--zoom, 1) * 1px * var(--px)); height: auto; }
 
 /* ------------------------------------------------------------------ */
 /* Frames: the pieces in images/gui                                    */

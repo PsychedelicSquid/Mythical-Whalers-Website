@@ -303,6 +303,11 @@ def entry_pictures(pictures, cache, problems):
         if locations[key]["scene"]:
             wanted[locations[key]["scene"]] = False
 
+    # A chest's picture on the map: a strip at sea, one picture on land.
+    chests = read_data("chests.json")
+    for key in chests:
+        wanted[chests[key]["image"]] = chests[key]["strip"]
+
     stats = read_data("stats.json")
     for group in stats:
         for stat in stats[group]:

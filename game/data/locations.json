@@ -346,7 +346,8 @@
     ],
     "buys": "",
     "hires": [
-      "mobs.Human"
+      "mobs.Immortal",
+      "mobs.Strigoi"
     ],
     "hires_one_of": [],
     "brews": false,

@@ -91,13 +91,13 @@ def make_entries(data, sizes, problems):
     entries = {}
     used_addresses = {}
     kinds = {"mobs": "mob", "items": "item", "traits": "trait", "abilities": "ability",
-             "effects": "effect", "factions": "faction", "locations": "location"}
+             "effects": "effect", "factions": "faction", "locations": "location", "chests": "chest"}
 
     for identifier in config.WIKI_NAMES:
         if identifier.split(".")[0] not in data or identifier not in data[identifier.split(".")[0]]:
             problems.append("WIKI_NAMES in builder/config.py names %s, which game/data does not hold" % identifier)
 
-    for source in ["mobs", "items", "traits", "abilities", "effects", "factions", "locations"]:
+    for source in ["mobs", "items", "traits", "abilities", "effects", "factions", "locations", "chests"]:
         records = data[source]
         identifiers = list(records.keys())
         identifiers.sort()
@@ -132,24 +132,33 @@ def make_entries(data, sizes, problems):
                 "card_zoom": 1,
             }
 
+            # frames is how many frames the picture holds side by side, for
+            # the pictures that are enlarged to fit a box. A strip holds four.
+            # A chest on land is drawn with one picture, and is fitted like a
+            # frame so that it stands as large as a chest at sea, whose
+            # picture is a strip.
+            frames = 0
+            on_map = source == "locations" or source == "chests"
             if source == "mobs" and record["group"] == "crewmate":
                 entry["style"] = "portrait"
-            elif source == "mobs" or (source == "locations" and record["strip"]):
+            elif source == "mobs" or (on_map and record["strip"]):
                 entry["style"] = "sprite"
-                if entry["icon"] is not None:
-                    # A strip is four frames side by side. The Bestiary fits a
-                    # frame into a 102-pixel box by a whole number
-                    # (Bestiary.entry_frames); cards use a 48-pixel box.
-                    frame = entry["icon"]["width"] // 4
-                    height = entry["icon"]["height"]
-                    entry["frame"] = frame
-                    entry["frame_height"] = height
-                    entry["zoom"] = max(1, min(102 // frame, 102 // height))
-                    entry["card_zoom"] = max(1, min(48 // frame, 48 // height))
-            elif source == "effects" or source == "locations":
+                frames = 4
+            elif source == "effects" or on_map:
                 entry["style"] = "small"
+                if source == "chests":
+                    frames = 1
             elif source == "factions":
                 entry["style"] = "banner"
+            if frames > 0 and entry["icon"] is not None:
+                # The Bestiary fits a frame into a 102-pixel box by a whole
+                # number (Bestiary.entry_frames); cards use a 48-pixel box.
+                frame = entry["icon"]["width"] // frames
+                height = entry["icon"]["height"]
+                entry["frame"] = frame
+                entry["frame_height"] = height
+                entry["zoom"] = max(1, min(102 // frame, 102 // height))
+                entry["card_zoom"] = max(1, min(48 // frame, 48 // height))
             entries[identifier] = entry
     return entries
 
@@ -382,6 +391,33 @@ def describe_item(entry, entries, data, sizes, problems):
     else:
         page["facts"].append({"label": "VALUE", "text": "none", "links": []})
 
+    # A cauldron turns a creature drop and some gems into a brew. Every place
+    # with a cauldron brews every recipe (items.brews), so a brew's page and
+    # its ingredient's page name the same places.
+    gems = data["meta"]["brew_cost"]
+    gem_note = "with %d gems" % gems
+    if gems == 1:
+        gem_note = "with 1 gem"
+
+    brewed_from = []
+    cauldrons = []
+    dropped_by = []
+    found_in = []
+    for identifier in entries:
+        other = entries[identifier]
+        if other["kind"] == "item" and other["record"]["brews_into"] == entry["id"]:
+            brewed_from.append(link(entries, identifier, gem_note))
+        if other["kind"] == "location" and other["record"]["brews"]:
+            cauldrons.append(link(entries, identifier))
+        if other["kind"] == "mob" and entry["id"] in other["record"]["drops"]:
+            dropped_by.append(link(entries, identifier))
+        if other["kind"] == "chest":
+            for tier in other["record"]["holds"]:
+                if entry["id"] in tier["items"]:
+                    found_in.append(link(entries, identifier))
+                    break
+    brewed_at = {"title": "BREWED AT", "items": by_name(cauldrons), "empty": "nowhere"}
+
     if record["ability"]:
         # The ability as this item changes it (the Musket's damage, range and stamina).
         note = change_note(record["ability_changes"], entries)
@@ -391,29 +427,19 @@ def describe_item(entry, entries, data, sizes, problems):
     if record["cures"]:
         page["groups"].append({"title": "CURES", "items": [link(entries, record["cures"])], "empty": ""})
     if record["brews_into"]:
-        # An elixir vendor's cauldron turns one of these and some gems into the brew.
-        gems = data["meta"]["brew_cost"]
-        note = "with %d gems" % gems
-        if gems == 1:
-            note = "with 1 gem"
-        page["groups"].append({"title": "BREWS INTO", "items": [link(entries, record["brews_into"], note)],
+        page["groups"].append({"title": "BREWS INTO", "items": [link(entries, record["brews_into"], gem_note)],
                                "empty": ""})
-
-    brewed_from = []
-    dropped_by = []
-    for identifier in entries:
-        other = entries[identifier]
-        if other["kind"] == "item" and other["record"]["brews_into"] == entry["id"]:
-            brewed_from.append(link(entries, identifier))
-        if other["kind"] == "mob" and entry["id"] in other["record"]["drops"]:
-            dropped_by.append(link(entries, identifier))
+        page["groups"].append(brewed_at)
     places = sold_at(entry, entries)
     if places:
         page["groups"].append({"title": "SOLD AT", "items": places, "empty": ""})
     if brewed_from:
         page["groups"].append({"title": "BREWED FROM", "items": by_name(brewed_from), "empty": ""})
+        page["groups"].append(brewed_at)
     if dropped_by:
         page["groups"].append({"title": "DROPPED BY", "items": by_name(dropped_by), "empty": ""})
+    if found_in:
+        page["groups"].append({"title": "FOUND IN", "items": by_name(found_in), "empty": ""})
     return page
 
 
@@ -592,6 +618,30 @@ def describe_location(entry, entries, data, sizes, problems):
     return page
 
 
+def describe_chest(entry, entries, data, sizes, problems):
+    record = entry["record"]
+    page = new_page("", [])
+
+    # Chest.roll_item: one time in so many, a chest holds a bag of gold or gems
+    # and no item.
+    bag = record["bag"]
+    label = "1 TIME IN %d" % bag["one_in"]
+    if bag["one_in"] == 2:
+        label = "HALF THE TIME"
+    page["facts"].append({"label": label, "links": [],
+                          "text": "%d to %d %s" % (bag["low"], bag["high"], bag["resource"].capitalize())})
+
+    # Otherwise one roll picks a tier, and the item is any one of that tier's
+    # (Chest.get_item). The items stay in the game's order: armor, weapons,
+    # then tonics and elixirs.
+    rows = []
+    for tier in record["holds"]:
+        rows.append({"label": "%s %d%%" % (tier["tier"].capitalize(), tier["chance"]),
+                     "items": links(entries, tier["items"])})
+    page["tiers"].append({"title": "OTHERWISE ONE OF", "rows": rows})
+    return page
+
+
 DESCRIBERS = {
     "mob": describe_mob,
     "item": describe_item,
@@ -600,6 +650,7 @@ DESCRIBERS = {
     "effect": describe_effect,
     "faction": describe_faction,
     "location": describe_location,
+    "chest": describe_chest,
 }
 
 
@@ -617,7 +668,8 @@ def view(title, description, address):
 def build(environment, site, outputs, problems):
     """Add every Wiki page to outputs. Returns the addresses for the sitemap."""
     data = {}
-    for name in ["mobs", "items", "traits", "abilities", "effects", "factions", "locations", "stats", "meta"]:
+    for name in ["mobs", "items", "traits", "abilities", "effects", "factions", "locations", "chests",
+                 "stats", "meta"]:
         loaded = read_data(name + ".json")
         if loaded is None:
             # No extract has been run. The site builds without a Wiki.
