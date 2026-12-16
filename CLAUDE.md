@@ -55,7 +55,7 @@ Before doing any work in a new chat, read these to build complete context.
 - `content/pages/` — the words. An `index.html` in a folder becomes that
   folder's address (`team/index.html` is `/team/`). Each file starts with
   `key: value` lines (`title`, `description`, and optionally `template`, `date`,
-  `summary`, `old_url`), then a line holding only `---`, then the page's HTML.
+  `summary`, `old_url`, `zip`), then a line holding only `---`, then the page's HTML.
   A page with a `date` is a devlog post. Pictures sit beside the page that
   shows them and are placed with `{{ image("name.png", "alt text") }}`. A third
   argument is the widest the picture may be shown, in pixels (640 if absent);
@@ -163,9 +163,9 @@ The Wiki is generated. Nothing under `/wiki/` is written by hand.
   Command the third, Hunt the second, Plan the fourth and fifth. The tabs'
   order is Joel's. All were
   copied word for word on 12 November 2026. The tabs' names are Joel's, and
-  so is the tagline, "Command a crew. Hunt. Survive.", which follows the
-  site's name in the bar at the top of every page (`TAGLINE` in
-  `builder/config.py`). Do not rewrite any of them.
+  so is the tagline, "Explore. Hunt. Survive.", which stands on the left
+  of the bar at the top of every page (`TAGLINE` in `builder/config.py`). Do not
+  rewrite any of them.
 - **The four screenshots are the Steam page's**, in `static/images/steam/`.
   The game repository's own `steam art/screenshots` folder is from 2024 and is
   not used. Each was made from the store's 1920x1080 JPEG by taking the middle
@@ -175,9 +175,29 @@ The Wiki is generated. Nothing under `/wiki/` is written by hand.
   screenshot shows one quest's name and line, as it does on the Steam page.
 - No section of the home page shows the Wiki. The menu's "Open the Wiki" button
   is the link to it.
-- **The menu's buttons are Wishlist on Steam, Read the Devlog, Open the Wiki,**
-  in that order (Joel, 16 November 2026). On a phone the third button stands
+- **The menu's buttons are Buy on Steam, Read the Devlog, Open the Wiki,** in
+  that order (Joel, 16 November 2026). On a phone the third button stands
   beside the ship, and "Read the Devlog" is wide enough to cover its sail.
+
+## The press kit
+
+- **Every picture beside `content/pages/press/index.html` also goes into the
+  zip** that "Download pictures" fetches. The header line `zip:` gives the
+  zip its name and `zip_of` in `builder/render.py` makes it, so the page and the
+  zip always hold the same files. To change a picture, replace it and build.
+- **A longer name for that button runs out of the window on a phone.** "Download
+  pictures" has 3 pixels to spare on a phone 360 wide.
+- **Joel's decisions, 15 December 2026:** the contact is Discord, with no email
+  address on the page. The page is about the studio and the game only. Anyone
+  may stream the game, make videos of it and earn money from them, and the
+  music is safe to leave on.
+- **The twelve screenshots are from v0.34** and show no quest, no event and
+  neither of the two secret traits. Each is the game's 640x360 screen enlarged
+  three times, without the CRT shader: once a website shrinks a picture, the
+  shader's dots make it darker. They do not update themselves.
+- **The words copied from the Steam page** are the first paragraph, the first
+  paragraph under "About the game", and the sentences there about traits, sea
+  beasts, elixirs and rival factions.
 
 ## The look
 
@@ -188,7 +208,9 @@ with `border-image` from the pieces in `images/gui`, which the extract cuts from
 the game's own GUI pictures. `.tip` is the tooltip frame, used for cards, and
 `.btn` the game's button. The home page's first screen is the game's main menu,
 built from the same layers and timings as `Menu.main_menu` in the game's
-`gui.py`. On a phone the logo and the buttons stand on the scene as well
+`gui.py`. It has its full height, so that the ship is not cut off, and stands at
+the right edge of the window, so that its rocks run off the screen (Joel, 15
+December 2026). On a phone the logo and the buttons stand on the scene as well
 (Joel chose this over hiding the scene, 13 November 2026): the scene is drawn
 one CSS pixel to a game pixel there and moves right by up to 40 pixels, so
 the castle and the ship fit beside the buttons.
@@ -202,12 +224,20 @@ credit is in the font file's own name records and on no page (Joel,
 convert it in a way that drops those records. A button's word is drawn in two
 greens, as `tools.render_two_tone` draws a `WordButton`'s word in the game.
 
-The letters of `mw_font.ttf` are about a third wider than m5x7's. On a phone
-the bar at the top keeps 6 pixels clear at each side and 1 game pixel between
-its buttons, so that Wiki, Devlog, Team and Steam fit on one line (Joel asked
-for this on 16 November 2026). They fit on a phone 390 wide with 3 device
-pixels to a CSS pixel. On one 375 or 360 wide with 3, Steam goes to a second
-line.
+The bar at the top and the footer both list the rows of `NAV` in
+`builder/config.py`: Home, Wiki, Devlog, Team, Discord, Steam, Press Kit. The
+order is Joel's, and so is the bar without the site's name, which keeps it one
+button tall (15 December 2026).
+
+The letters of `mw_font.ttf` are about a third wider than m5x7's. Joel turned
+down m5x7 for the tagline and shortened it instead, so that it fits on one
+line beside the seven buttons (15 December 2026). On a phone the bar keeps 6
+pixels clear at each side and 1 game pixel between its buttons, so that Wiki,
+Devlog, Team and Steam fit on one line (Joel asked for this on 16 November
+2026). They fit on a phone 390 wide with 3 device pixels to a CSS pixel. On
+one 375 or 360 wide with 3, Steam goes to a second line. Home, Discord and
+Press Kit are hidden in a phone's bar. The tagline is the link home there, and
+the footer links all three.
 
 ## How to write code here
 

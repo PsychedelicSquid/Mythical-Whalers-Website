@@ -14,6 +14,7 @@ Header keys:
     summary      one line shown beside the post in lists
     card         a picture in the post's folder, shown beside it in lists
     old_url      the address this page used to have; a forwarding page is written there
+    zip          a zip of every picture beside the page is written there under this name
 """
 
 import os
@@ -21,7 +22,7 @@ import os
 from builder import config
 
 REQUIRED_KEYS = ["title", "description"]
-KNOWN_KEYS = ["title", "description", "template", "date", "summary", "card", "old_url"]
+KNOWN_KEYS = ["title", "description", "template", "date", "summary", "card", "old_url", "zip"]
 
 
 def read_page_file(path, problems):
@@ -120,6 +121,7 @@ def load_pages(problems):
                 "summary": meta.get("summary", ""),
                 "card": meta.get("card", ""),
                 "old_url": meta.get("old_url", ""),
+                "zip": meta.get("zip", ""),
                 "assets": [],
             }
             if page["date"]:

@@ -13,10 +13,11 @@ STATIC = os.path.join(REPO, "static")
 DOCS = os.path.join(REPO, "docs")
 
 SITE_NAME = "Mythical Whalers"
-# Shown after the name in the bar at the top of every page. Joel's words.
-TAGLINE = "Command a crew. Hunt. Survive."
+# Shown on the left of the bar at the top of every page. Joel's words.
+TAGLINE = "Explore. Hunt. Survive."
 STUDIO = "Kleen Fleet"
 STEAM_URL = "https://store.steampowered.com/app/2787860/"
+DISCORD_URL = "https://discord.gg/FkttR6gWVp"
 
 # Every canonical address and the sitemap are built from this. GitHub Pages
 # holds the certificate and sends http to https (Enforce HTTPS).
@@ -26,12 +27,16 @@ SITE_URL = "https://www.mythicalwhalers.com"
 STYLESHEET = "css/site.css"
 
 # The navigation bar. "section" is the first part of an address; the item whose
-# section matches the page being shown is drawn as selected.
+# section matches the page being shown is drawn as selected. Discord and Steam
+# are other sites and have none.
 NAV = [
     {"label": "Home", "url": "/", "section": "home"},
     {"label": "Wiki", "url": "/wiki/", "section": "wiki"},
     {"label": "Devlog", "url": "/devlog/", "section": "devlog"},
     {"label": "Team", "url": "/team/", "section": "team"},
+    {"label": "Discord", "url": DISCORD_URL, "section": ""},
+    {"label": "Steam", "url": STEAM_URL, "section": ""},
+    {"label": "Press Kit", "url": "/press/", "section": "press"},
 ]
 
 # ---------------------------------------------------------------------------

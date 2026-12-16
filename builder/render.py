@@ -5,7 +5,9 @@ so a failed build leaves docs/ exactly as it was.
 """
 
 import hashlib
+import io
 import os
+import zipfile
 
 import jinja2
 from markupsafe import Markup, escape
@@ -200,6 +202,16 @@ def link_posts(pages, views):
     return posts
 
 
+def zip_of(page):
+    """Every picture beside the page, in one zip. ZipInfo gives each the same
+    fixed date, so a second build writes nothing."""
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        for source, relative in page["assets"]:
+            archive.writestr(zipfile.ZipInfo(os.path.basename(source)), read_bytes(source))
+    return buffer.getvalue()
+
+
 def short_hash(data):
     return hashlib.sha1(data).hexdigest()[:8]
 
@@ -221,6 +233,7 @@ def site_context(outputs):
         "studio": config.STUDIO,
         "url": config.SITE_URL,
         "steam_url": config.STEAM_URL,
+        "discord_url": config.DISCORD_URL,
         "nav": config.NAV,
         "fonts": fonts,
         "card_image": card_image,
@@ -283,6 +296,9 @@ def render_all(pages, outputs, problems):
         add_output(outputs, page["out"], html.encode("utf-8"), problems)
         for source, relative in page["assets"]:
             add_output(outputs, relative, read_bytes(source), problems)
+        if page["zip"]:
+            folder = page["out"][:-len("index.html")]
+            add_output(outputs, folder + page["zip"], zip_of(page), problems)
 
         if page["out"] != "404.html":
             sitemap_addresses.append(page["url"])

@@ -54,9 +54,10 @@
 
 /* A window much wider than the game's 16:9 screen. The game fills such a
    monitor by drawing its screen as tall as the monitor; the site draws
-   everything one size bigger as soon as the whole menu scene still fits. */
-@media (min-aspect-ratio: 22/10) and (min-width: 1920px) and (min-height: 1100px) and (max-resolution: 1.24dppx) { :root { --px: 3; } }
-@media (min-aspect-ratio: 22/10) and (min-width: 2560px) and (min-height: 1450px) and (max-resolution: 1.24dppx) { :root { --px: 4; } }
+   everything one size bigger as soon as the whole menu scene still fits. The
+   scene and the bar above it are 405 game pixels tall. */
+@media (min-aspect-ratio: 22/10) and (min-width: 1920px) and (min-height: 1215px) and (max-resolution: 1.24dppx) { :root { --px: 3; } }
+@media (min-aspect-ratio: 22/10) and (min-width: 2560px) and (min-height: 1620px) and (max-resolution: 1.24dppx) { :root { --px: 4; } }
 
 * { box-sizing: border-box; }
 
@@ -319,23 +320,19 @@ a:hover > .portrait, a:focus-visible > .portrait { background-image: url(/images
   color: var(--cream);
   text-decoration: none;
 }
-/* The tagline follows the name after a dash. */
-.tagline::before { content: "- "; }
 .site-nav nav { display: flex; flex-wrap: wrap; gap: calc(3px * var(--px)); }
-/* On a phone the name is the link home, and the Home button gives up its
+/* On a phone the tagline is the link home, and the Home button gives up its
    place so the others fit on one line. For that the bar keeps only 6 pixels
    clear at each side and 1 game pixel between its buttons (Joel asked for
    the four on one line, 16 November 2026). The four need 226 game pixels. A
    phone 390 wide with 3 device pixels to a CSS pixel has 226.8, and every
    phone with 2 has more. One 375 or 360 wide with 3 does not, and Steam goes
-   to a second line there. The tagline does not fit beside the name, so it
-   takes the line under it, without the dash. */
+   to a second line there. Discord and Press Kit give up their places as well,
+   because the footer links both. */
 @media (max-width: 759px) {
   .site-nav .wrap { padding-inline: 6px; }
   .site-nav nav { gap: calc(1px * var(--px)); }
-  .site-nav nav a[href="/"] { display: none; }
-  .tagline { display: block; }
-  .tagline::before { content: none; }
+  .site-nav nav a[href="/"], .site-nav nav a[href="/press/"], .site-nav nav a[href^="https://discord"] { display: none; }
 }
 
 /* The first window's knots stand 6 game pixels under the line above the page,
@@ -369,10 +366,10 @@ a:hover > .portrait, a:focus-visible > .portrait { background-image: url(/images
 /* Home: the game's main menu                                          */
 /* ------------------------------------------------------------------ */
 
-/* The stage is the game's 640x360 menu, anchored to the right so the castle
-   and ship stay in view on a narrow screen, with the logo and the buttons
-   standing on its left as they do in the game. The top 300 of its 360 pixels
-   show. Layers and timings are those of Menu.main_menu and Window.run in
+/* The stage is the game's 640x360 menu, anchored to the window's right edge:
+   the castle and ship stay in view on a narrow screen, and the rocks run off a
+   wide one. The logo and the buttons stand on its left, as they do in the
+   game. Layers and timings are those of Menu.main_menu and Window.run in
    gui.py: sea and castle change frame every 150 ms; back clouds move one
    pixel every five frames at 60 frames a second, the front cloud one every
    three. */
@@ -387,8 +384,8 @@ a:hover > .portrait, a:focus-visible > .portrait { background-image: url(/images
    one beside the ship, ends about 200 from the left. That is why the
    shortest of the three, Open the Wiki, is the third. 40 is the limit
    because the castle's wall ends 40 pixels from the scene's right edge. */
-.hero-band { background: var(--charcoal); overflow: hidden; }
-.hero { position: relative; height: calc(300px * var(--hpx)); background: var(--charcoal); overflow: hidden; --hpx: 1; }
+.hero-band { position: relative; background: var(--charcoal); overflow: hidden; }
+.hero { height: calc(360px * var(--hpx)); --hpx: 1; }
 .stage-wrap { position: absolute; inset: 0; }
 .stage { position: absolute; top: 0; right: clamp(-40px, 100vw - 430px, 0px); width: calc(640px * var(--hpx)); height: calc(360px * var(--hpx)); }
 .layer { position: absolute; inset: 0; background-repeat: no-repeat; background-size: calc(640px * var(--hpx)) auto; }
@@ -411,10 +408,9 @@ a:hover > .portrait, a:focus-visible > .portrait { background-image: url(/images
 .menu { display: flex; flex-direction: column; align-items: flex-start; gap: calc(5px * var(--px)); }
 @keyframes bob { from { transform: translateY(calc(-3px * var(--hpx))); } to { transform: translateY(calc(3px * var(--hpx))); } }
 
-/* A window as wide as a computer's draws the scene at the page's pixel size
-   and lets the clouds run past the scene's edges. */
+/* A window as wide as a computer's draws the scene at the page's pixel size. */
 @media (min-width: 760px) {
-  .hero { --hpx: var(--px); overflow: visible; }
+  .hero { --hpx: var(--px); }
   .hero-copy { gap: calc(33px * var(--px)); padding: calc(24px * var(--px)) 0 0 calc(34px * var(--px)); max-width: calc(250px * var(--px)); }
 }
 
