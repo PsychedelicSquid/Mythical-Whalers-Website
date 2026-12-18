@@ -218,11 +218,11 @@ SITE_ART = [
     {"to": "menu/cloud-2.png", "source": "gui/main_menu/cloud_2.png"},
     {"to": "menu/cloud-3.png", "source": "gui/main_menu/cloud_3.png"},
     {"to": "menu/cloud-4.png", "source": "gui/main_menu/cloud_4.png"},
-    {"to": "menu/logo.png", "source": "gui/main_menu/logo.png", "crop": (39, 21, 245, 101)},
+    {"to": "menu/logo.png", "source": "gui/main_menu/logo_english.png"},
     # The picture link previews show (Steam's main capsule).
     {"to": "site/card.png", "source": "steam art/store/Main Capsule.png"},
     # The browser tab's icon (the game's icon on Steam).
-    {"to": "site/icon.png", "source": "steam art/app_icon.png"},
+    {"to": "site/icon.png", "source": "steam art/icons/app_icon.png"},
 ]
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
