@@ -7,7 +7,8 @@ would: class attributes down the chain of parents, then __init__ from top to
 bottom, stepping into the parent's __init__ where the game calls it.
 
 It only understands plain values (numbers, strings, lists, dicts, references
-to other classes, picture-loading calls). Anything else it meets in a field
+to other classes, picture-loading calls, lines put through tools.translate).
+Anything else it meets in a field
 the Wiki publishes is reported as a problem with its file and line. It never
 guesses.
 
@@ -226,6 +227,13 @@ def evaluate(node, context):
                 if node.attr in modules[target]["values"]:
                     elsewhere = {"modules": modules, "module": modules[target], "attrs": {}, "locals": {}}
                     return evaluate(modules[target]["values"][node.attr], elsewhere)
+        # c.FACTIONS['Whalers'].recruits: a value an instance of that class carries
+        built = evaluate(node.value, context)
+        if isinstance(built, dict) and "ref" in built:
+            source, class_name = built["ref"].split(".")
+            carried = read_instance(modules, modules[source], class_name)
+            if node.attr in carried:
+                return carried[node.attr]
         return unknown(node)
 
     if isinstance(node, ast.Subscript):
@@ -283,6 +291,20 @@ def evaluate(node, context):
             if isinstance(inner, dict) and "image" in inner:
                 return {"image": inner["image"], "strip": True}
             return unknown(node)
+
+        # tools.translate("Fish! +{amount} rations", amount=5): the English
+        # line with its values put in, as the game shows it in English
+        if name == "translate" and len(node.args) == 1:
+            line = evaluate(node.args[0], context)
+            values = {}
+            for keyword in node.keywords:
+                value = evaluate(keyword.value, context)
+                if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+                    return unknown(node)
+                values[keyword.arg] = value
+            if not isinstance(line, str):
+                return unknown(node)
+            return line.format(**values)
 
         # picture.convert(), picture.convert_alpha(): the same picture
         if name in ["convert", "convert_alpha"] and isinstance(function, ast.Attribute) and not node.args:
@@ -1097,6 +1119,40 @@ def map_picture(attrs, module, class_name, problems):
     return drawn, strip
 
 
+def split_picks(values, field, module, class_name, problems):
+    """A list as two lists of 'module.Class', each class once: what it always
+    holds, and what random.choice picks one of.
+
+    The Pirate Tavern hires a Pirate and one race picked from a list, and sells
+    one elixir picked from a list besides its other wares.
+    """
+    always = []
+    one_of = []
+    for value in values:
+        kept = always
+        given = [value]
+        if isinstance(value, dict) and "one_of" in value:
+            kept = one_of
+            given = value["one_of"]
+        for found in named(given, field, module, class_name, problems):
+            if found not in kept:
+                kept.append(found)
+    return always, one_of
+
+
+def recruits_kept(module):
+    """How many recruits a place keeps for hire: the N of
+    random.sample(self.recruits, N) in Location.restock_crewmates. None when
+    it has no such call."""
+    method = method_of(module, "Location", "restock_crewmates")
+    if method is not None:
+        for node in ast.walk(method):
+            arguments = random_arguments(node, "sample", module)
+            if arguments is not None and len(arguments) == 2:
+                return whole_number(arguments[1])
+    return None
+
+
 def build_locations(modules, faction_records, problems):
     """The places a crew trades at, and the sites a faction's crews point out.
 
@@ -1112,6 +1168,9 @@ def build_locations(modules, faction_records, problems):
         for site in faction_records[key]["sites"]:
             sites[site.split(".")[1]] = True
     recipes = brew_recipes(modules)
+    if recruits_kept(module) != 2:
+        problems.append("locations.py: Location.restock_crewmates no longer keeps 2 recruits for hire, "
+                        "and the Wiki's TWO OF says it does")
 
     records = {}
     for name in module["order"]:
@@ -1130,28 +1189,30 @@ def build_locations(modules, faction_records, problems):
 
         # What it sells. A faction's place lists its wares in tiers, one for
         # each status the buyer must hold (items.stock); an elixir vendor has
-        # one list that anyone can buy from.
+        # one list that anyone can buy from. sells_one_of holds, for each
+        # tier, the list one more is picked from (the Pirate Tavern's elixir).
         sells = []
+        sells_one_of = []
         if attrs.get("wares") is not None:
             for tier in published(attrs, "wares", [], module, name, problems):
-                sells.append(named(tier, "wares", module, name, problems))
+                always, one_of = split_picks(tier, "wares", module, name, problems)
+                sells.append(always)
+                sells_one_of.append(one_of)
         elif attrs.get("selling") is not None:
             sells.append(named(published(attrs, "selling", [], module, name, problems), "selling",
                                module, name, problems))
+            sells_one_of.append([])
 
-        # A place can keep two hands of one race for hire: each race once. The
-        # Pirate Tavern picks one of its two from a list of races (random.choice).
-        hires = []
-        hires_one_of = []
-        for recruit in published(attrs, "recruits", [], module, name, problems):
-            if isinstance(recruit, dict) and "one_of" in recruit:
-                for found in named(recruit["one_of"], "recruits", module, name, problems):
-                    if found not in hires_one_of:
-                        hires_one_of.append(found)
-            else:
-                for found in named([recruit], "recruits", module, name, problems):
-                    if found not in hires:
-                        hires.append(found)
+        # A place keeps two recruits for hire (Location.restock_crewmates),
+        # which can be two hands of one race: each race once. The Pirate Tavern
+        # picks one of its two from a list of races (random.choice). A place
+        # that lists more races than it keeps picks both at random.
+        recruits = published(attrs, "recruits", [], module, name, problems)
+        hires, hires_one_of = split_picks(recruits, "recruits", module, name, problems)
+        hires_two_of = []
+        if len(recruits) > 2:
+            hires_two_of = hires
+            hires = []
 
         # The game gives every cauldron items.brews itself, so each one brews
         # every recipe. An item's page names every place with a cauldron under
@@ -1166,9 +1227,11 @@ def build_locations(modules, faction_records, problems):
             "description": description,
             "faction": reference(attrs, "faction", module, name, problems),
             "sells": sells,
+            "sells_one_of": sells_one_of,
             "buys": published(attrs, "buying", "", module, name, problems),
             "hires": hires,
             "hires_one_of": hires_one_of,
+            "hires_two_of": hires_two_of,
             "brews": brews is not None,
             "currency": published(attrs, "currency", "gold", module, name, problems),
             "scene": picture(attrs, "scene", module, name, problems),

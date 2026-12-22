@@ -287,18 +287,22 @@ def new_page(stat_title, stat_rows):
 
 
 def sold_at(entry, entries):
-    """Links to the places that sell an item, each noted with the status it asks for."""
+    """Links to the places that sell an item, each noted with the status it asks
+    for, and "at random" where the place sells one picked from a list."""
     places = []
     for identifier in entries:
         other = entries[identifier]
         if other["kind"] != "location":
             continue
         for status in range(len(other["record"]["sells"])):
-            if entry["id"] in other["record"]["sells"][status]:
-                note = ""
-                if status > 0:
-                    note = "status %d" % status
-                places.append(link(entries, identifier, note))
+            notes = []
+            if status > 0:
+                notes.append("status %d" % status)
+            if entry["id"] in other["record"]["sells_one_of"][status]:
+                notes.append("at random")
+            elif entry["id"] not in other["record"]["sells"][status]:
+                continue
+            places.append(link(entries, identifier, ", ".join(notes)))
     return by_name(places)
 
 
@@ -337,13 +341,15 @@ def describe_mob(entry, entries, data, sizes, problems):
         if record["names"]:
             page["facts"].append({"label": "NAMES", "text": ", ".join(record["names"]), "links": []})
 
-        # The Pirate Tavern picks one of its two recruits from a list of races.
+        # The Pirate Tavern picks one of its two recruits from a list of races,
+        # and the Whaling Port both of its two.
         hired_at = []
         for identifier in entries:
             if entries[identifier]["kind"] == "location":
-                if entry["id"] in entries[identifier]["record"]["hires"]:
+                place = entries[identifier]["record"]
+                if entry["id"] in place["hires"]:
                     hired_at.append(link(entries, identifier))
-                elif entry["id"] in entries[identifier]["record"]["hires_one_of"]:
+                elif entry["id"] in place["hires_one_of"] or entry["id"] in place["hires_two_of"]:
                     hired_at.append(link(entries, identifier, "at random"))
         if hired_at:
             page["groups"].append({"title": "FOR HIRE AT", "items": by_name(hired_at), "empty": ""})
@@ -603,6 +609,9 @@ def describe_location(entry, entries, data, sizes, problems):
     if record["hires_one_of"]:
         # One more recruit, picked at random from these races, in the game's order.
         page["groups"].append({"title": "AND ONE OF", "items": links(entries, record["hires_one_of"]), "empty": ""})
+    if record["hires_two_of"]:
+        # Both recruits, picked at random from these races, in the game's order.
+        page["groups"].append({"title": "TWO OF", "items": links(entries, record["hires_two_of"]), "empty": ""})
 
     # What it sells: one row for each status the buyer must hold with the
     # place's faction (items.stock). An elixir vendor has one row.
@@ -613,6 +622,9 @@ def describe_location(entry, entries, data, sizes, problems):
             label = "Status %d" % status
         if record["sells"][status]:
             rows.append({"label": label, "items": links(entries, record["sells"][status])})
+        if record["sells_one_of"][status]:
+            # Each Pirate Tavern sells one of these, picked when it is built.
+            rows.append({"label": "And one of", "items": links(entries, record["sells_one_of"][status])})
     if rows:
         page["tiers"].append({"title": "SELLS", "rows": rows})
     return page

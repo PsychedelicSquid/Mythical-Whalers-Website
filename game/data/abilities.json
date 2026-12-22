@@ -5,7 +5,7 @@
     "type": "ranged",
     "damage_type": "",
     "base_stats": {
-      "damage": 2,
+      "damage": 1,
       "range": 4,
       "piercing": 0
     },
@@ -13,6 +13,20 @@
     "mana_cost": 0,
     "status_effects": [],
     "image": "abilities/images/ArrowStrike.png"
+  },
+  "abilities.Backstab": {
+    "name": "Backstab",
+    "description": "Physical damage. Always crits from behind. Scales with Strength.",
+    "type": "melee",
+    "damage_type": "",
+    "base_stats": {
+      "damage": 0,
+      "piercing": 0
+    },
+    "stamina_cost": 1,
+    "mana_cost": 0,
+    "status_effects": [],
+    "image": "abilities/images/thrust.png"
   },
   "abilities.Bash": {
     "name": "Bash",
@@ -393,7 +407,7 @@
       "radius": 3
     },
     "stamina_cost": 1,
-    "mana_cost": 2,
+    "mana_cost": 1,
     "status_effects": [
       "effects.Inspired"
     ],
@@ -430,7 +444,7 @@
     "type": "magic",
     "damage_type": "",
     "base_stats": {
-      "range": 4
+      "range": 6
     },
     "stamina_cost": 1,
     "mana_cost": 2,
@@ -582,6 +596,22 @@
     "status_effects": [],
     "image": "abilities/images/Shock.png"
   },
+  "abilities.Slash": {
+    "name": "Slash",
+    "description": "Physical damage. Makes the target bleed. Scales with Strength.",
+    "type": "melee",
+    "damage_type": "",
+    "base_stats": {
+      "damage": 0,
+      "piercing": 0
+    },
+    "stamina_cost": 1,
+    "mana_cost": 0,
+    "status_effects": [
+      "effects.Bleeding"
+    ],
+    "image": "abilities/images/fist.png"
+  },
   "abilities.Smash": {
     "name": "Smash",
     "description": "Physical damage. Knocks the target back one tile. Scales with Strength.",
@@ -624,6 +654,17 @@
     "mana_cost": 2,
     "status_effects": [],
     "image": "abilities/images/stormpearl.png"
+  },
+  "abilities.SummonShroom": {
+    "name": "Summon Shroom",
+    "description": "Summon a mushroom ally.",
+    "type": "magic",
+    "damage_type": "",
+    "base_stats": {},
+    "stamina_cost": 1,
+    "mana_cost": 2,
+    "status_effects": [],
+    "image": "abilities/images/summon_shroom.png"
   },
   "abilities.ThrowHarpoon": {
     "name": "Throw Harpoon",

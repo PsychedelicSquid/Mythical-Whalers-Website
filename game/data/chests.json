@@ -3,8 +3,8 @@
     "name": "Gold Chest",
     "bag": {
       "one_in": 2,
-      "low": 8,
-      "high": 18,
+      "low": 20,
+      "high": 40,
       "resource": "gold"
     },
     "holds": [
@@ -149,8 +149,8 @@
     "name": "Gold Sea Chest",
     "bag": {
       "one_in": 2,
-      "low": 8,
-      "high": 18,
+      "low": 20,
+      "high": 40,
       "resource": "gold"
     },
     "holds": [
@@ -409,8 +409,8 @@
     "name": "Sea Chest",
     "bag": {
       "one_in": 2,
-      "low": 3,
-      "high": 8,
+      "low": 10,
+      "high": 20,
       "resource": "gold"
     },
     "holds": [
@@ -535,8 +535,8 @@
     "name": "Wood Chest",
     "bag": {
       "one_in": 2,
-      "low": 3,
-      "high": 8,
+      "low": 10,
+      "high": 20,
       "resource": "gold"
     },
     "holds": [

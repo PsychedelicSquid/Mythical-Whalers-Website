@@ -127,6 +127,8 @@ WIKI_UNFINISHED = ["mobs.CorruptedTentacle"]
 GAME_REPO = os.path.join(os.path.dirname(REPO), "Mythical-Whalers")
 GAME_SOURCE = os.path.join(GAME_REPO, "mythical_whalers")
 GAME_IMAGES = os.path.join(GAME_SOURCE, "data", "images")
+# The fonts the game draws English with. Each language has its own copies.
+GAME_FONTS = os.path.join(GAME_SOURCE, "data", "languages", "english")
 
 # What the extract writes. Committed, so `git diff game/` shows what a game
 # update would change on the site before any of it is public.

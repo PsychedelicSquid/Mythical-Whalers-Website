@@ -28,6 +28,7 @@
     "max_hp": "hp",
     "max_mana": "max_mana",
     "max_stamina": "max_stamina",
+    "bonus_stamina": "bonus_stamina",
     "speed": "speed",
     "range": "range",
     "healing": "hp",
@@ -37,5 +38,5 @@
     "will": "will",
     "armor": "armor"
   },
-  "version": "v0.33"
+  "version": "v0.37"
 }

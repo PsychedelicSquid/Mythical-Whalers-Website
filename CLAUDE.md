@@ -93,6 +93,8 @@ The Wiki is generated. Nothing under `/wiki/` is written by hand.
   `named`, which do the reporting. A statement in `__init__` that the reader
   does not follow (a loop, a condition) leaves the values it changes unknown.
   A call to another method of the instance (`self.generate()`) is not followed.
+  A line put through `tools.translate` is read as the English line with its
+  values put in.
 - **A record names only published records.** `check_references` stops the
   extract if a record names a class that has no record of its own, because a
   Wiki page shows whatever its record names.
@@ -109,7 +111,12 @@ The Wiki is generated. Nothing under `/wiki/` is written by hand.
   what it sells at each status, what it buys and who is for hire there. A
   recruit the game picks with `random.choice` (the Pirate Tavern's second) is
   shown as the list it is picked from, under "AND ONE OF" (Joel,
-  25 November 2026).
+  25 November 2026). Its one random elixir is shown the same way, in a row
+  "And one of" under SELLS. A place with more than 2 `recruits` (the Whaling
+  Port) shows them under "TWO OF", because `Location.restock_crewmates` picks
+  2 of them; the extract stops if that number changes (21 December 2026).
+- **A page whose entry is gone is not forwarded.** Its address shows the 404
+  page (Joel, 21 December 2026, for Mer City, Turtle and Frail).
 - **Chests have pages** (Joel, 9 December 2026), by a rule that is the
   extract's own too (`build_chests`): a class in the game's `locations.py`
   that descends from `Chest` is published if its `get_item` draws from the
@@ -216,7 +223,8 @@ one CSS pixel to a game pixel there and moves right by up to 40 pixels, so
 the castle and the ship fit beside the buttons.
 
 Headings and buttons use the font family "MW Title", which is the game's
-`mw_font.ttf` (`constants.FONT`). Everything else uses "MW Body" (m5x7).
+`mw_font.ttf` (`constants.FONT`). Everything else uses "MW Body" (m5x7). Both
+are copied from the game's `data/languages/english/` (`GAME_FONTS`).
 `mw_font.ttf` is Alkhemikal by jeti (fontenddev.com, CC BY 4.0), changed for
 the game with its `font_tool/font_sheet.py`. The licence asks for credit. The
 credit is in the font file's own name records and on no page (Joel,

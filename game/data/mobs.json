@@ -44,7 +44,7 @@
     "group": "crewmate",
     "description": "Someone has to run the stills.",
     "stats": {
-      "max_hp": 4,
+      "max_hp": 6,
       "armor": 0,
       "max_mana": 3,
       "will": 3,
@@ -73,7 +73,7 @@
       "Gideon",
       "Mortimer"
     ],
-    "hire_cost": 35,
+    "hire_cost": 30,
     "innate_traits": [
       {
         "trait": "traits.Pyromancer",
@@ -98,7 +98,8 @@
         "traits.Oracle",
         "traits.Priest",
         "traits.Optimist",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.SoulSteal"
       ],
       "legendary": [
         "traits.Strong",
@@ -111,7 +112,9 @@
         "traits.Navigator"
       ],
       "never": [
-        "traits.Bloodlust"
+        "traits.Bloodlust",
+        "traits.Tireless",
+        "traits.LifeSteal"
       ]
     }
   },
@@ -288,13 +291,13 @@
     "group": "crewmate",
     "description": "Island warriors.",
     "stats": {
-      "max_hp": 6,
+      "max_hp": 8,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
       "strength": 2,
       "luck": 2,
-      "max_stamina": 3,
+      "max_stamina": 2,
       "speed": 3
     },
     "immunities": [],
@@ -320,8 +323,12 @@
       "Freya",
       "Ishtar"
     ],
-    "hire_cost": 65,
+    "hire_cost": 60,
     "innate_traits": [
+      {
+        "trait": "traits.Tireless",
+        "level": 1
+      },
       {
         "trait": "traits.Strong",
         "level": 1
@@ -338,7 +345,9 @@
         "traits.Willful",
         "traits.Heroic",
         "traits.StoneSkin",
-        "traits.Marksman"
+        "traits.Marksman",
+        "traits.Tireless",
+        "traits.LifeSteal"
       ],
       "rare": [
         "traits.Lucky",
@@ -355,7 +364,8 @@
         "traits.Oracle",
         "traits.Mystic",
         "traits.Cook",
-        "traits.Surgeon"
+        "traits.Surgeon",
+        "traits.SoulSteal"
       ],
       "never": [
         "traits.Necromancer"
@@ -492,7 +502,7 @@
     "group": "crewmate",
     "description": "Scavengers of the tidal flats.",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -526,7 +536,7 @@
       "Cruxx",
       "Chelm"
     ],
-    "hire_cost": 55,
+    "hire_cost": 50,
     "innate_traits": [
       {
         "trait": "traits.StoneSkin",
@@ -555,7 +565,8 @@
         "traits.Agile",
         "traits.EagleEye",
         "traits.Navigator",
-        "traits.Cook"
+        "traits.Cook",
+        "traits.LifeSteal"
       ],
       "legendary": [
         "traits.Wisdom",
@@ -564,11 +575,13 @@
         "traits.Oracle",
         "traits.Mystic",
         "traits.Optimist",
-        "traits.Surgeon"
+        "traits.Surgeon",
+        "traits.SoulSteal"
       ],
       "never": [
         "traits.Pyromancer",
-        "traits.Necromancer"
+        "traits.Necromancer",
+        "traits.Tireless"
       ]
     }
   },
@@ -577,7 +590,7 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 6,
       "max_mana": 2,
       "will": 1,
@@ -636,7 +649,7 @@
     "group": "crewmate",
     "description": "One-eyed giants. Strength enough for ten.",
     "stats": {
-      "max_hp": 10,
+      "max_hp": 12,
       "armor": 0,
       "max_mana": 1,
       "will": 1,
@@ -670,7 +683,7 @@
       "Goliath",
       "Brawn"
     ],
-    "hire_cost": 70,
+    "hire_cost": 65,
     "innate_traits": [
       {
         "trait": "traits.Glutton",
@@ -688,7 +701,8 @@
         "traits.Lucky",
         "traits.Heroic",
         "traits.Cook",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.LifeSteal"
       ],
       "rare": [
         "traits.Agile",
@@ -702,13 +716,15 @@
         "traits.Pyromancer",
         "traits.Cryomancer",
         "traits.Oracle",
-        "traits.Mystic"
+        "traits.Mystic",
+        "traits.SoulSteal"
       ],
       "never": [
         "traits.EagleEye",
         "traits.Surgeon",
         "traits.Priest",
-        "traits.Necromancer"
+        "traits.Necromancer",
+        "traits.Tireless"
       ]
     }
   },
@@ -756,7 +772,7 @@
     "group": "crewmate",
     "description": "Pretentious magic users. They forget nothing.",
     "stats": {
-      "max_hp": 4,
+      "max_hp": 6,
       "armor": 0,
       "max_mana": 2,
       "will": 2,
@@ -797,7 +813,7 @@
       "Niamh",
       "Seren"
     ],
-    "hire_cost": 30,
+    "hire_cost": 25,
     "innate_traits": [
       {
         "trait": "traits.Mystic",
@@ -823,7 +839,8 @@
         "traits.EagleEye",
         "traits.Oracle",
         "traits.Optimist",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.SoulSteal"
       ],
       "legendary": [
         "traits.Pyromancer",
@@ -835,7 +852,9 @@
       ],
       "never": [
         "traits.Necromancer",
-        "traits.Bloodlust"
+        "traits.Bloodlust",
+        "traits.Tireless",
+        "traits.LifeSteal"
       ]
     }
   },
@@ -844,7 +863,7 @@
     "group": "crewmate",
     "description": "Thick skinned and stubborn as stone.",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -885,7 +904,7 @@
       "Thora",
       "Bruni"
     ],
-    "hire_cost": 55,
+    "hire_cost": 50,
     "innate_traits": [
       {
         "trait": "traits.StoneSkin",
@@ -914,7 +933,8 @@
         "traits.Agile",
         "traits.Marksman",
         "traits.Steady",
-        "traits.Surgeon"
+        "traits.Surgeon",
+        "traits.LifeSteal"
       ],
       "legendary": [
         "traits.Wisdom",
@@ -925,9 +945,12 @@
         "traits.Priest",
         "traits.Oracle",
         "traits.Mystic",
-        "traits.Optimist"
+        "traits.Optimist",
+        "traits.SoulSteal"
       ],
-      "never": []
+      "never": [
+        "traits.Tireless"
+      ]
     }
   },
   "mobs.Eel": {
@@ -980,6 +1003,33 @@
     "drop_chance": 0.5,
     "image": "mobs/mobs/fly_idle.png"
   },
+  "mobs.FrostYeti": {
+    "name": "Frost Yeti",
+    "group": "mob",
+    "description": "A yeti that hangs back and throws ice.",
+    "stats": {
+      "max_hp": 8,
+      "armor": 0,
+      "max_mana": 2,
+      "will": 1,
+      "strength": 2,
+      "luck": 3,
+      "max_stamina": 2,
+      "speed": 3
+    },
+    "immunities": [],
+    "abilities": [
+      "abilities.Move",
+      "abilities.Smash",
+      "abilities.FrostBolt"
+    ],
+    "ability_changes": {},
+    "drops": [
+      "items.ToughHide"
+    ],
+    "drop_chance": 0.25,
+    "image": "mobs/mobs/yeti_frost_idle.png"
+  },
   "mobs.GlideFin": {
     "name": "Glide Fin",
     "group": "mob",
@@ -1008,6 +1058,7 @@
     "ability_changes": {},
     "drops": [
       "items.Blubber",
+      "items.Blubber",
       "items.ZypherBlubber"
     ],
     "drop_chance": 0.5,
@@ -1018,13 +1069,13 @@
     "group": "crewmate",
     "description": "Nimble folk of shrimpish stature.",
     "stats": {
-      "max_hp": 4,
+      "max_hp": 6,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
       "strength": 1,
       "luck": 3,
-      "max_stamina": 3,
+      "max_stamina": 2,
       "speed": 2
     },
     "immunities": [],
@@ -1055,8 +1106,12 @@
       "Hazel",
       "Tink"
     ],
-    "hire_cost": 30,
+    "hire_cost": 25,
     "innate_traits": [
+      {
+        "trait": "traits.Tireless",
+        "level": 1
+      },
       {
         "trait": "traits.Agile",
         "level": 1
@@ -1073,7 +1128,8 @@
         "traits.Optimist",
         "traits.Surgeon",
         "traits.Hearty",
-        "traits.Willful"
+        "traits.Willful",
+        "traits.Tireless"
       ],
       "rare": [
         "traits.Wisdom",
@@ -1081,7 +1137,8 @@
         "traits.Pyromancer",
         "traits.Mystic",
         "traits.Oracle",
-        "traits.Cook"
+        "traits.Cook",
+        "traits.SoulSteal"
       ],
       "legendary": [
         "traits.Cryomancer",
@@ -1093,7 +1150,8 @@
       ],
       "never": [
         "traits.Necromancer",
-        "traits.Bloodlust"
+        "traits.Bloodlust",
+        "traits.LifeSteal"
       ]
     }
   },
@@ -1102,7 +1160,7 @@
     "group": "crewmate",
     "description": "Cunning thieves and scavengers.",
     "stats": {
-      "max_hp": 5,
+      "max_hp": 7,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -1135,7 +1193,7 @@
       "Snagg",
       "Gnarl"
     ],
-    "hire_cost": 25,
+    "hire_cost": 20,
     "innate_traits": [
       {
         "trait": "traits.Lucky",
@@ -1159,7 +1217,8 @@
         "traits.Steady",
         "traits.EagleEye",
         "traits.Optimist",
-        "traits.Surgeon"
+        "traits.Surgeon",
+        "traits.LifeSteal"
       ],
       "legendary": [
         "traits.Wisdom",
@@ -1168,12 +1227,14 @@
         "traits.Oracle",
         "traits.Mystic",
         "traits.Navigator",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.SoulSteal"
       ],
       "never": [
         "traits.Heroic",
         "traits.Priest",
-        "traits.Necromancer"
+        "traits.Necromancer",
+        "traits.Tireless"
       ]
     }
   },
@@ -1182,7 +1243,7 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 1,
       "max_mana": 2,
       "will": 1,
@@ -1230,6 +1291,7 @@
     ],
     "ability_changes": {},
     "drops": [
+      "items.Blubber",
       "items.Blubber",
       "items.TitanBlubber"
     ],
@@ -1332,7 +1394,11 @@
         "mana_cost": 0
       }
     },
-    "drops": [],
+    "drops": [
+      "items.Tentacle",
+      "items.Tentacle",
+      "items.Poison"
+    ],
     "drop_chance": 0.5,
     "image": "mobs/mobs/gulgothra_idle.png"
   },
@@ -1341,7 +1407,7 @@
     "group": "crewmate",
     "description": "Replaceable.",
     "stats": {
-      "max_hp": 6,
+      "max_hp": 8,
       "armor": 0,
       "max_mana": 2,
       "will": 2,
@@ -1384,23 +1450,23 @@
       "Sadie",
       "Charlotte"
     ],
-    "hire_cost": 25,
+    "hire_cost": 20,
     "innate_traits": [
       {
-        "trait": "traits.Hearty",
+        "trait": "traits.Heroic",
         "level": 1
       }
     ],
     "trait_tiers": {
       "common": [
-        "traits.Hearty",
+        "traits.Heroic",
         "traits.Strong",
         "traits.Lucky"
       ],
       "uncommon": [
         "traits.Willful",
         "traits.Agile",
-        "traits.Heroic",
+        "traits.Hearty",
         "traits.Optimist",
         "traits.Surgeon"
       ],
@@ -1412,7 +1478,9 @@
         "traits.Navigator",
         "traits.Bloodlust",
         "traits.Mystic",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.LifeSteal",
+        "traits.SoulSteal"
       ],
       "legendary": [
         "traits.Wisdom",
@@ -1422,7 +1490,9 @@
         "traits.Priest",
         "traits.Oracle"
       ],
-      "never": []
+      "never": [
+        "traits.Tireless"
+      ]
     }
   },
   "mobs.HumanCaptain": {
@@ -1430,7 +1500,7 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 6,
+      "max_hp": 8,
       "armor": 8,
       "max_mana": 2,
       "will": 1,
@@ -1457,7 +1527,7 @@
     "group": "crewmate",
     "description": "The deathless. Faces intact. Mostly.",
     "stats": {
-      "max_hp": 10,
+      "max_hp": 12,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -1499,7 +1569,7 @@
       "Morgana",
       "Persephone"
     ],
-    "hire_cost": 50,
+    "hire_cost": 45,
     "innate_traits": [
       {
         "trait": "traits.Willful",
@@ -1519,7 +1589,9 @@
         "traits.Necromancer",
         "traits.Bloodlust",
         "traits.Mystic",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.LifeSteal",
+        "traits.SoulSteal"
       ],
       "rare": [
         "traits.Agile",
@@ -1537,7 +1609,8 @@
       "never": [
         "traits.Cook",
         "traits.Optimist",
-        "traits.Priest"
+        "traits.Priest",
+        "traits.Tireless"
       ]
     }
   },
@@ -1546,7 +1619,7 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 1,
       "max_mana": 2,
       "will": 1,
@@ -1575,7 +1648,7 @@
       "max_hp": 8,
       "armor": 0,
       "max_mana": 2,
-      "will": 3,
+      "will": 2,
       "strength": 1,
       "luck": 3,
       "max_stamina": 2,
@@ -1617,7 +1690,10 @@
       "abilities.Melee"
     ],
     "ability_changes": {},
-    "drops": [],
+    "drops": [
+      "items.Tentacle",
+      "items.Tentacle"
+    ],
     "drop_chance": 0.5,
     "image": "mobs/mobs/kraken_idle.png"
   },
@@ -1626,7 +1702,7 @@
     "group": "crewmate",
     "description": "Guardians of the sea.",
     "stats": {
-      "max_hp": 6,
+      "max_hp": 8,
       "armor": 0,
       "max_mana": 2,
       "will": 2,
@@ -1658,10 +1734,10 @@
       "Kai",
       "Aegir"
     ],
-    "hire_cost": 45,
+    "hire_cost": 40,
     "innate_traits": [
       {
-        "trait": "traits.Heroic",
+        "trait": "traits.Hearty",
         "level": 1
       }
     ],
@@ -1684,7 +1760,9 @@
         "traits.Mystic",
         "traits.Cook",
         "traits.Priest",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.LifeSteal",
+        "traits.SoulSteal"
       ],
       "legendary": [
         "traits.Wisdom",
@@ -1696,7 +1774,8 @@
       ],
       "never": [
         "traits.Pyromancer",
-        "traits.Necromancer"
+        "traits.Necromancer",
+        "traits.Tireless"
       ]
     }
   },
@@ -1705,7 +1784,7 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 4,
       "max_mana": 2,
       "will": 1,
@@ -1784,7 +1863,10 @@
       "abilities.BossCharge"
     ],
     "ability_changes": {},
-    "drops": [],
+    "drops": [
+      "items.BattleAxe",
+      "items.ToughHide"
+    ],
     "drop_chance": 0.5,
     "image": "mobs/mobs/minotaur_idle.png"
   },
@@ -1816,17 +1898,42 @@
     "ability_changes": {},
     "drops": [
       "items.Blubber",
+      "items.Blubber",
       "items.ToughHide"
     ],
     "drop_chance": 0.5,
     "image": "mobs/mobs/mirequill_idle.png"
+  },
+  "mobs.MushroomMinion": {
+    "name": "Mushroom Minion",
+    "group": "mob",
+    "description": "",
+    "stats": {
+      "max_hp": 4,
+      "armor": 0,
+      "max_mana": 2,
+      "will": 0,
+      "strength": 1,
+      "luck": 3,
+      "max_stamina": 2,
+      "speed": 2
+    },
+    "immunities": [],
+    "abilities": [
+      "abilities.Move",
+      "abilities.Melee"
+    ],
+    "ability_changes": {},
+    "drops": [],
+    "drop_chance": 0.5,
+    "image": "mobs/mobs/mushroom_minion_idle.png"
   },
   "mobs.Mystique": {
     "name": "Mystique",
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 42,
+      "max_hp": 60,
       "armor": 0,
       "max_mana": 4,
       "will": 5,
@@ -1845,7 +1952,7 @@
     "abilities": [
       "abilities.BossMove",
       "abilities.Melee",
-      "abilities.PoisonBurst"
+      "abilities.ChainLightning"
     ],
     "ability_changes": {},
     "drops": [
@@ -1861,13 +1968,13 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 26,
+      "max_hp": 40,
       "armor": 0,
-      "max_mana": 2,
+      "max_mana": 3,
       "will": 1,
       "strength": 4,
       "luck": 3,
-      "max_stamina": 2,
+      "max_stamina": 3,
       "speed": 4
     },
     "immunities": [
@@ -1897,7 +2004,7 @@
     "group": "crewmate",
     "description": "Merchants of life, at a cost.",
     "stats": {
-      "max_hp": 4,
+      "max_hp": 6,
       "armor": 0,
       "max_mana": 2,
       "will": 3,
@@ -1923,7 +2030,7 @@
       "Noxis",
       "Moros"
     ],
-    "hire_cost": 60,
+    "hire_cost": 55,
     "innate_traits": [
       {
         "trait": "traits.Necromancer",
@@ -1940,7 +2047,9 @@
       "uncommon": [
         "traits.Oracle",
         "traits.Cryomancer",
-        "traits.Lucky"
+        "traits.Lucky",
+        "traits.LifeSteal",
+        "traits.SoulSteal"
       ],
       "rare": [
         "traits.Hearty",
@@ -1961,7 +2070,8 @@
       "never": [
         "traits.Cook",
         "traits.Optimist",
-        "traits.Heroic"
+        "traits.Heroic",
+        "traits.Tireless"
       ]
     }
   },
@@ -1996,7 +2106,7 @@
     "group": "crewmate",
     "description": "Sea-raiders. Loyal to their crew, usually.",
     "stats": {
-      "max_hp": 6,
+      "max_hp": 8,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -2045,7 +2155,7 @@
       "Sayyida",
       "Ching"
     ],
-    "hire_cost": 40,
+    "hire_cost": 35,
     "innate_traits": [
       {
         "trait": "traits.Navigator",
@@ -2070,7 +2180,8 @@
         "traits.Steady",
         "traits.Heroic",
         "traits.Cook",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.LifeSteal"
       ],
       "legendary": [
         "traits.Wisdom",
@@ -2079,11 +2190,13 @@
         "traits.Oracle",
         "traits.Mystic",
         "traits.Optimist",
-        "traits.Surgeon"
+        "traits.Surgeon",
+        "traits.SoulSteal"
       ],
       "never": [
         "traits.Priest",
-        "traits.Necromancer"
+        "traits.Necromancer",
+        "traits.Tireless"
       ]
     }
   },
@@ -2129,7 +2242,7 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -2198,7 +2311,10 @@
       "abilities.Melee"
     ],
     "ability_changes": {},
-    "drops": [],
+    "drops": [
+      "items.ToughHide",
+      "items.Meat"
+    ],
     "drop_chance": 0.5,
     "image": "mobs/mobs/raptor_idle.png"
   },
@@ -2207,9 +2323,9 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 42,
+      "max_hp": 60,
       "armor": 0,
-      "max_mana": 2,
+      "max_mana": 4,
       "will": 1,
       "strength": 4,
       "luck": 3,
@@ -2240,7 +2356,7 @@
     "group": "crewmate",
     "description": "Arctic dwellers. They survive where nothing should.",
     "stats": {
-      "max_hp": 4,
+      "max_hp": 6,
       "armor": 0,
       "max_mana": 3,
       "will": 1,
@@ -2272,7 +2388,7 @@
       "Glim",
       "Slyne"
     ],
-    "hire_cost": 45,
+    "hire_cost": 40,
     "innate_traits": [
       {
         "trait": "traits.Cryomancer",
@@ -2301,7 +2417,8 @@
         "traits.Hearty",
         "traits.Optimist",
         "traits.Navigator",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.SoulSteal"
       ],
       "legendary": [
         "traits.Strong",
@@ -2314,7 +2431,9 @@
       "never": [
         "traits.Pyromancer",
         "traits.Necromancer",
-        "traits.Bloodlust"
+        "traits.Bloodlust",
+        "traits.Tireless",
+        "traits.LifeSteal"
       ]
     }
   },
@@ -2323,7 +2442,7 @@
     "group": "crewmate",
     "description": "Revelers and drummers. The wine never runs dry.",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -2355,7 +2474,7 @@
       "Bramble",
       "Thorn"
     ],
-    "hire_cost": 55,
+    "hire_cost": 50,
     "innate_traits": [
       {
         "trait": "traits.StoneSkin",
@@ -2384,7 +2503,9 @@
         "traits.Wisdom",
         "traits.Bloodlust",
         "traits.Marksman",
-        "traits.Navigator"
+        "traits.Navigator",
+        "traits.LifeSteal",
+        "traits.SoulSteal"
       ],
       "legendary": [
         "traits.EagleEye",
@@ -2397,7 +2518,8 @@
         "traits.Surgeon"
       ],
       "never": [
-        "traits.Necromancer"
+        "traits.Necromancer",
+        "traits.Tireless"
       ]
     }
   },
@@ -2421,8 +2543,10 @@
       "abilities.Melee"
     ],
     "ability_changes": {},
-    "drops": [],
-    "drop_chance": 0.5,
+    "drops": [
+      "items.Carapace"
+    ],
+    "drop_chance": 0.25,
     "image": "mobs/mobs/scorpion_idle.png"
   },
   "mobs.Scuttler": {
@@ -2482,13 +2606,13 @@
     "group": "crewmate",
     "description": "Ruthless pillagers.",
     "stats": {
-      "max_hp": 4,
+      "max_hp": 6,
       "armor": 0,
       "max_mana": 1,
       "will": 1,
       "strength": 1,
       "luck": 3,
-      "max_stamina": 3,
+      "max_stamina": 2,
       "speed": 3
     },
     "immunities": [],
@@ -2513,8 +2637,12 @@
       "Grimquill",
       "Skree"
     ],
-    "hire_cost": 45,
+    "hire_cost": 40,
     "innate_traits": [
+      {
+        "trait": "traits.Tireless",
+        "level": 1
+      },
       {
         "trait": "traits.Bloodlust",
         "level": 1
@@ -2530,7 +2658,9 @@
         "traits.Hearty",
         "traits.Willful",
         "traits.Lucky",
-        "traits.Heroic"
+        "traits.Heroic",
+        "traits.Tireless",
+        "traits.LifeSteal"
       ],
       "rare": [
         "traits.Marksman",
@@ -2547,7 +2677,8 @@
         "traits.Mystic",
         "traits.Navigator",
         "traits.Surgeon",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.SoulSteal"
       ],
       "never": [
         "traits.Priest",
@@ -2560,7 +2691,7 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -2586,7 +2717,7 @@
     "group": "crewmate",
     "description": "Devious depth dwellers.",
     "stats": {
-      "max_hp": 4,
+      "max_hp": 6,
       "armor": 0,
       "max_mana": 2,
       "will": 2,
@@ -2619,7 +2750,7 @@
       "Lorelei",
       "Naiad"
     ],
-    "hire_cost": 30,
+    "hire_cost": 25,
     "innate_traits": [
       {
         "trait": "traits.Wisdom",
@@ -2643,7 +2774,8 @@
         "traits.Lucky",
         "traits.Hearty",
         "traits.Optimist",
-        "traits.Surgeon"
+        "traits.Surgeon",
+        "traits.SoulSteal"
       ],
       "legendary": [
         "traits.Strong",
@@ -2657,7 +2789,9 @@
       "never": [
         "traits.Pyromancer",
         "traits.Necromancer",
-        "traits.Bloodlust"
+        "traits.Bloodlust",
+        "traits.Tireless",
+        "traits.LifeSteal"
       ]
     }
   },
@@ -2666,7 +2800,7 @@
     "group": "crewmate",
     "description": "Those who stopped paying their debt.",
     "stats": {
-      "max_hp": 3,
+      "max_hp": 5,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -2690,7 +2824,7 @@
     "names": [
       "Bones"
     ],
-    "hire_cost": 25,
+    "hire_cost": 20,
     "innate_traits": [
       {
         "trait": "traits.StoneSkin",
@@ -2712,7 +2846,9 @@
         "traits.Agile",
         "traits.Heroic",
         "traits.Lucky",
-        "traits.Steady"
+        "traits.Steady",
+        "traits.LifeSteal",
+        "traits.SoulSteal"
       ],
       "rare": [
         "traits.Wisdom",
@@ -2732,7 +2868,8 @@
         "traits.Cook",
         "traits.Surgeon",
         "traits.Optimist",
-        "traits.Priest"
+        "traits.Priest",
+        "traits.Tireless"
       ]
     }
   },
@@ -2741,7 +2878,7 @@
     "group": "crewmate",
     "description": "Amphibious folk of the deep marsh.",
     "stats": {
-      "max_hp": 5,
+      "max_hp": 7,
       "armor": 0,
       "max_mana": 2,
       "will": 1,
@@ -2776,7 +2913,7 @@
       "Lurch",
       "Dreg"
     ],
-    "hire_cost": 40,
+    "hire_cost": 35,
     "innate_traits": [
       {
         "trait": "traits.Agile",
@@ -2793,7 +2930,8 @@
       "uncommon": [
         "traits.Marksman",
         "traits.EagleEye",
-        "traits.Hearty"
+        "traits.Hearty",
+        "traits.LifeSteal"
       ],
       "rare": [
         "traits.Lucky",
@@ -2801,7 +2939,8 @@
         "traits.Heroic",
         "traits.Steady",
         "traits.Oracle",
-        "traits.StoneSkin"
+        "traits.StoneSkin",
+        "traits.SoulSteal"
       ],
       "legendary": [
         "traits.Pyromancer",
@@ -2814,7 +2953,8 @@
       ],
       "never": [
         "traits.Necromancer",
-        "traits.Priest"
+        "traits.Priest",
+        "traits.Tireless"
       ]
     }
   },
@@ -2823,7 +2963,7 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 8,
+      "max_hp": 10,
       "armor": 1,
       "max_mana": 2,
       "will": 1,
@@ -2929,13 +3069,13 @@
     "group": "mob",
     "description": "",
     "stats": {
-      "max_hp": 26,
+      "max_hp": 40,
       "armor": 20,
       "max_mana": 3,
       "will": 1,
       "strength": 4,
       "luck": 3,
-      "max_stamina": 2,
+      "max_stamina": 3,
       "speed": 3
     },
     "immunities": [
@@ -2951,6 +3091,7 @@
     ],
     "ability_changes": {},
     "drops": [
+      "items.Blubber",
       "items.Blubber",
       "items.Spikes"
     ],
@@ -2988,7 +3129,7 @@
     "group": "crewmate",
     "description": "Once human, they live off the living.",
     "stats": {
-      "max_hp": 7,
+      "max_hp": 9,
       "armor": 0,
       "max_mana": 2,
       "will": 2,
@@ -3021,7 +3162,7 @@
       "Vurak",
       "Moroi"
     ],
-    "hire_cost": 40,
+    "hire_cost": 35,
     "innate_traits": [
       {
         "trait": "traits.Bloodlust",
@@ -3032,13 +3173,15 @@
       "common": [
         "traits.Agile",
         "traits.Lucky",
-        "traits.Bloodlust"
+        "traits.Bloodlust",
+        "traits.LifeSteal"
       ],
       "uncommon": [
         "traits.Willful",
         "traits.Hearty",
         "traits.Strong",
-        "traits.Heroic"
+        "traits.Heroic",
+        "traits.SoulSteal"
       ],
       "rare": [
         "traits.Wisdom",
@@ -3059,7 +3202,8 @@
       "never": [
         "traits.Cook",
         "traits.Optimist",
-        "traits.Priest"
+        "traits.Priest",
+        "traits.Tireless"
       ]
     }
   },
@@ -3086,36 +3230,6 @@
     "drops": [],
     "drop_chance": 0.5,
     "image": "mobs/mobs/tentacle_idle.png"
-  },
-  "mobs.Turtle": {
-    "name": "Turtle",
-    "group": "mob",
-    "description": "",
-    "stats": {
-      "max_hp": 14,
-      "armor": 20,
-      "max_mana": 2,
-      "will": 1,
-      "strength": 4,
-      "luck": 3,
-      "max_stamina": 2,
-      "speed": 3
-    },
-    "immunities": [
-      "fire",
-      "frozen",
-      "fear",
-      "charm",
-      "stunned"
-    ],
-    "abilities": [
-      "abilities.Melee",
-      "abilities.BossCharge"
-    ],
-    "ability_changes": {},
-    "drops": [],
-    "drop_chance": 0.5,
-    "image": "mobs/mobs/turtle_idle.png"
   },
   "mobs.Visk": {
     "name": "Visk",
@@ -3161,8 +3275,45 @@
       "abilities.Smash"
     ],
     "ability_changes": {},
-    "drops": [],
-    "drop_chance": 0.5,
+    "drops": [
+      "items.ToughHide"
+    ],
+    "drop_chance": 0.25,
     "image": "mobs/mobs/yeti_idle.png"
+  },
+  "mobs.Zaratan": {
+    "name": "Zaratan",
+    "group": "mob",
+    "description": "",
+    "stats": {
+      "max_hp": 14,
+      "armor": 20,
+      "max_mana": 3,
+      "will": 1,
+      "strength": 4,
+      "luck": 3,
+      "max_stamina": 2,
+      "speed": 3
+    },
+    "immunities": [
+      "fire",
+      "frozen",
+      "fear",
+      "charm",
+      "stunned"
+    ],
+    "abilities": [
+      "abilities.Melee",
+      "abilities.MagicShield",
+      "abilities.Geyser"
+    ],
+    "ability_changes": {},
+    "drops": [
+      "items.Blubber",
+      "items.Blubber",
+      "items.Carapace"
+    ],
+    "drop_chance": 0.5,
+    "image": "mobs/mobs/turtle_idle.png"
   }
 }

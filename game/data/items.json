@@ -7,7 +7,7 @@
     "arms": "",
     "description": "Plates of immeasurable strength",
     "modifiers": {
-      "armor": 8,
+      "armor": 9,
       "luck": -1
     },
     "cost": 165,
@@ -27,7 +27,7 @@
     "arms": "",
     "description": "Legendary metal, impervious",
     "modifiers": {
-      "armor": 8,
+      "armor": 9,
       "luck": -1
     },
     "cost": 165,
@@ -47,7 +47,7 @@
     "arms": "",
     "description": "Lightly padded armor for the nimble",
     "modifiers": {
-      "armor": 2,
+      "armor": 3,
       "luck": 1,
       "speed": 1
     },
@@ -70,7 +70,7 @@
     "modifiers": {
       "speed": 1,
       "luck": 1,
-      "armor": 1
+      "armor": 2
     },
     "cost": 40,
     "resource": "gold",
@@ -89,7 +89,7 @@
     "arms": "",
     "description": "Enchanted blubber for enduring frozen wastes",
     "modifiers": {
-      "armor": 4,
+      "armor": 5,
       "will": 1,
       "strength": 1
     },
@@ -110,7 +110,7 @@
     "arms": "",
     "description": "Blessed by northern winds",
     "modifiers": {
-      "armor": 2,
+      "armor": 3,
       "max_mana": 1,
       "mana": 1,
       "will": 1,
@@ -133,7 +133,7 @@
     "arms": "",
     "description": "Finely crafted steel plate mail",
     "modifiers": {
-      "armor": 3
+      "armor": 4
     },
     "cost": 35,
     "resource": "gold",
@@ -152,7 +152,7 @@
     "arms": "",
     "description": "A steel helm with space for a beak.",
     "modifiers": {
-      "armor": 3
+      "armor": 4
     },
     "cost": 35,
     "resource": "gold",
@@ -282,7 +282,7 @@
     "arms": "",
     "description": "Well-worn traveling boots",
     "modifiers": {
-      "armor": 1
+      "armor": 2
     },
     "cost": 7,
     "resource": "gold",
@@ -320,7 +320,7 @@
     "arms": "",
     "description": "Bark plates from the toughest of trees",
     "modifiers": {
-      "armor": 2,
+      "armor": 3,
       "will": 1,
       "strength": 1
     },
@@ -341,7 +341,7 @@
     "arms": "",
     "description": "A helmet crafted from the toughest of trees",
     "modifiers": {
-      "armor": 2
+      "armor": 3
     },
     "cost": 10,
     "resource": "gold",
@@ -360,7 +360,7 @@
     "arms": "",
     "description": "Boots for the high seas",
     "modifiers": {
-      "armor": 2,
+      "armor": 3,
       "speed": 1
     },
     "cost": 40,
@@ -380,7 +380,7 @@
     "arms": "",
     "description": "Smells of rum and gunpowder",
     "modifiers": {
-      "armor": 2,
+      "armor": 3,
       "speed": 1
     },
     "cost": 40,
@@ -453,7 +453,7 @@
     "arms": "",
     "description": "Armor imbued with ancient magic",
     "modifiers": {
-      "armor": 1,
+      "armor": 2,
       "will": 1,
       "strength": 1
     },
@@ -474,7 +474,7 @@
     "arms": "",
     "description": "Radiates energy",
     "modifiers": {
-      "armor": 1,
+      "armor": 2,
       "max_mana": 1,
       "mana": 1,
       "will": 1,
@@ -498,7 +498,7 @@
     "description": "Armor made from giant clams",
     "modifiers": {
       "strength": 1,
-      "armor": 3,
+      "armor": 4,
       "luck": -1
     },
     "cost": 35,
@@ -518,7 +518,7 @@
     "arms": "",
     "description": "A helmet made from a giant clam",
     "modifiers": {
-      "armor": 3
+      "armor": 4
     },
     "cost": 35,
     "resource": "gold",
@@ -584,7 +584,7 @@
     "ability": "abilities.Arrow",
     "ability_changes": {
       "base_stats": {
-        "damage": 4,
+        "damage": 3,
         "range": 5
       },
       "stamina_cost": 2
@@ -608,7 +608,7 @@
     },
     "cost": 25,
     "resource": "gold",
-    "ability": "abilities.Melee",
+    "ability": "abilities.Geyser",
     "ability_changes": {},
     "grants_trait": "",
     "cures": "",
@@ -649,7 +649,7 @@
     },
     "cost": 45,
     "resource": "gold",
-    "ability": "abilities.Melee",
+    "ability": "abilities.Backstab",
     "ability_changes": {},
     "grants_trait": "",
     "cures": "",
@@ -681,7 +681,7 @@
     "arms": "",
     "description": "Cursed plate granting terrible might",
     "modifiers": {
-      "armor": 5,
+      "armor": 6,
       "will": 1,
       "strength": 2
     },
@@ -702,7 +702,7 @@
     "arms": "",
     "description": "Whispers of the dead echo within",
     "modifiers": {
-      "armor": 5,
+      "armor": 6,
       "will": 1,
       "strength": 2
     },
@@ -740,7 +740,7 @@
     "arms": "",
     "description": "Silvered mail that moves like water",
     "modifiers": {
-      "armor": 4,
+      "armor": 5,
       "speed": 1
     },
     "cost": 85,
@@ -784,7 +784,7 @@
     "arms": "",
     "description": "Mithril-light, crafted for warriors who dance",
     "modifiers": {
-      "armor": 4,
+      "armor": 5,
       "speed": 1
     },
     "cost": 85,
@@ -1025,7 +1025,7 @@
     "arms": "",
     "description": "Grants Inspire ability",
     "modifiers": {},
-    "cost": 4,
+    "cost": 3,
     "resource": "gems",
     "ability": "abilities.Inspire",
     "ability_changes": {},
@@ -1195,8 +1195,8 @@
     "arms": "",
     "description": "Armor that shimmers like a summer breeze",
     "modifiers": {
-      "armor": 2,
-      "will": 1,
+      "armor": 4,
+      "will": 2,
       "luck": 1
     },
     "cost": 155,
@@ -1216,8 +1216,8 @@
     "arms": "",
     "description": "A hood woven from moonlight and shadow",
     "modifiers": {
-      "armor": 1,
-      "will": 1,
+      "armor": 3,
+      "will": 2,
       "luck": 1,
       "speed": 1
     },
@@ -1244,7 +1244,7 @@
     },
     "cost": 45,
     "resource": "gold",
-    "ability": "abilities.Melee",
+    "ability": "abilities.Backstab",
     "ability_changes": {},
     "grants_trait": "",
     "cures": "",
@@ -1331,9 +1331,9 @@
     "type": "resource",
     "slot": "",
     "arms": "",
-    "description": "Fish! +10 rations",
+    "description": "Fish! +5 rations",
     "modifiers": {},
-    "cost": 0,
+    "cost": 10,
     "resource": "gold",
     "ability": "",
     "ability_changes": {},
@@ -1387,7 +1387,7 @@
     "arms": "",
     "description": "Ancient armor",
     "modifiers": {
-      "armor": 2,
+      "armor": 3,
       "strength": 1
     },
     "cost": 35,
@@ -1407,7 +1407,7 @@
     "arms": "",
     "description": "A helmet made from ancient bones",
     "modifiers": {
-      "armor": 1,
+      "armor": 2,
       "strength": 2
     },
     "cost": 35,
@@ -1427,7 +1427,7 @@
     "arms": "",
     "description": "Steel plates bearing the Empire's seal",
     "modifiers": {
-      "armor": 6
+      "armor": 7
     },
     "cost": 100,
     "resource": "gold",
@@ -1446,7 +1446,7 @@
     "arms": "",
     "description": "Imperial steel, polished to an impossible sheen",
     "modifiers": {
-      "armor": 5
+      "armor": 6
     },
     "cost": 85,
     "resource": "gold",
@@ -1465,7 +1465,7 @@
     "arms": "",
     "description": "Sewn with tiny stitches",
     "modifiers": {
-      "armor": 2,
+      "armor": 3,
       "luck": 1
     },
     "cost": 40,
@@ -1582,7 +1582,7 @@
     "arms": "",
     "description": "A helmet.. with horns",
     "modifiers": {
-      "armor": 1,
+      "armor": 2,
       "strength": 1
     },
     "cost": 10,
@@ -1594,6 +1594,23 @@
     "brews_into": "",
     "image": "items/artifact/headgear/horn_helm.png"
   },
+  "items.ImperialGems": {
+    "name": "Imperial Gems",
+    "tab": "Cargo",
+    "type": "cargo",
+    "slot": "",
+    "arms": "",
+    "description": "The Empire's payment to the dwarves, for steel",
+    "modifiers": {},
+    "cost": 0,
+    "resource": "gold",
+    "ability": "",
+    "ability_changes": {},
+    "grants_trait": "",
+    "cures": "",
+    "brews_into": "",
+    "image": "items/cargo/whale_gem.png"
+  },
   "items.InsulatedArmor": {
     "name": "Insulated Armor",
     "tab": "Armor",
@@ -1602,7 +1619,7 @@
     "arms": "",
     "description": "Quilted layers keep out the cold",
     "modifiers": {
-      "armor": 1
+      "armor": 2
     },
     "cost": 5,
     "resource": "gold",
@@ -1621,7 +1638,7 @@
     "arms": "",
     "description": "Lined with warm fur",
     "modifiers": {
-      "armor": 1
+      "armor": 2
     },
     "cost": 5,
     "resource": "gold",
@@ -1732,7 +1749,7 @@
     "arms": "",
     "description": "Layered steel plates",
     "modifiers": {
-      "armor": 3,
+      "armor": 4,
       "will": 1,
       "strength": 1
     },
@@ -1753,7 +1770,7 @@
     "arms": "",
     "description": "A steel helmet",
     "modifiers": {
-      "armor": 3,
+      "armor": 4,
       "will": 1,
       "strength": 1
     },
@@ -1774,7 +1791,8 @@
     "arms": "",
     "description": "Bark and vine woven by Fae magic",
     "modifiers": {
-      "armor": 4
+      "armor": 5,
+      "will": 1
     },
     "cost": 75,
     "resource": "gold",
@@ -1815,7 +1833,8 @@
     "arms": "",
     "description": "Wood and leaf that pulse with verdant life",
     "modifiers": {
-      "armor": 4
+      "armor": 5,
+      "will": 1
     },
     "cost": 75,
     "resource": "gold",
@@ -1852,7 +1871,7 @@
     "description": "",
     "modifiers": {
       "armor": 2,
-      "strength": 6
+      "strength": 7
     },
     "cost": 100,
     "resource": "gold",
@@ -1888,7 +1907,7 @@
     "arms": "",
     "description": "Never rusts",
     "modifiers": {
-      "armor": 3
+      "armor": 4
     },
     "cost": 35,
     "resource": "gold",
@@ -1908,7 +1927,7 @@
     "description": "A helmet fit for the seas",
     "modifiers": {
       "speed": 1,
-      "armor": 2
+      "armor": 3
     },
     "cost": 30,
     "resource": "gold",
@@ -1948,7 +1967,7 @@
     "arms": "",
     "description": "Robes fit for a wealthy trader",
     "modifiers": {
-      "armor": 1,
+      "armor": 2,
       "will": 2
     },
     "cost": 35,
@@ -1968,10 +1987,10 @@
     "arms": "one_handed",
     "description": "A long rifle. Slow to load, but its ball hits like a cannon.",
     "modifiers": {
-      "luck": 2,
+      "luck": 1,
       "piercing": 4
     },
-    "cost": 110,
+    "cost": 99,
     "resource": "gold",
     "ability": "abilities.Bullet",
     "ability_changes": {
@@ -2036,7 +2055,7 @@
       "will": 3,
       "max_mana": 3,
       "mana": 3,
-      "armor": 1
+      "armor": 2
     },
     "cost": 200,
     "resource": "gold",
@@ -2058,7 +2077,7 @@
       "will": 3,
       "max_mana": 2,
       "mana": 2,
-      "armor": 2
+      "armor": 3
     },
     "cost": 190,
     "resource": "gold",
@@ -2096,7 +2115,7 @@
     "arms": "",
     "description": "A nice leather jacket",
     "modifiers": {
-      "armor": 1
+      "armor": 2
     },
     "cost": 5,
     "resource": "gold",
@@ -2153,7 +2172,7 @@
     "description": "Thick green hide studded with iron",
     "modifiers": {
       "strength": 1,
-      "armor": 1
+      "armor": 2
     },
     "cost": 10,
     "resource": "gold",
@@ -2250,8 +2269,7 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
-      "piercing": 1,
-      "luck": 1
+      "piercing": 1
     },
     "cost": 45,
     "resource": "gold",
@@ -2274,7 +2292,7 @@
     "arms": "",
     "description": "Finely crafted steel plate mail armor",
     "modifiers": {
-      "armor": 6,
+      "armor": 7,
       "luck": -1
     },
     "cost": 85,
@@ -2294,7 +2312,7 @@
     "arms": "",
     "description": "Dwarven-forged steel, heavy as mountain stone",
     "modifiers": {
-      "armor": 6,
+      "armor": 7,
       "luck": -1
     },
     "cost": 85,
@@ -2316,7 +2334,7 @@
     "modifiers": {
       "speed": 1,
       "strength": 2,
-      "armor": 3
+      "armor": 4
     },
     "cost": 105,
     "resource": "gold",
@@ -2337,7 +2355,7 @@
     "modifiers": {
       "speed": 2,
       "strength": 2,
-      "armor": 1
+      "armor": 2
     },
     "cost": 85,
     "resource": "gold",
@@ -2418,6 +2436,23 @@
     "brews_into": "",
     "image": "items/cargo/prisoner_cage.png"
   },
+  "items.PurpleMushroom": {
+    "name": "Purple Mushroom",
+    "tab": "Consumables",
+    "type": "consumable",
+    "slot": "",
+    "arms": "",
+    "description": "Grants the Willful trait",
+    "modifiers": {},
+    "cost": 2,
+    "resource": "gems",
+    "ability": "",
+    "ability_changes": {},
+    "grants_trait": "traits.Willful",
+    "cures": "",
+    "brews_into": "",
+    "image": "items/consumables/purple_mushroom.png"
+  },
   "items.RangersCloak": {
     "name": "Rangers Cloak",
     "tab": "Armor",
@@ -2428,7 +2463,7 @@
     "modifiers": {
       "speed": 1,
       "luck": 2,
-      "armor": 2
+      "armor": 3
     },
     "cost": 85,
     "resource": "gold",
@@ -2449,7 +2484,7 @@
     "modifiers": {
       "speed": 2,
       "luck": 2,
-      "armor": 1
+      "armor": 2
     },
     "cost": 90,
     "resource": "gold",
@@ -2585,7 +2620,7 @@
       "will": 2,
       "max_mana": 1,
       "mana": 1,
-      "armor": 2
+      "armor": 3
     },
     "cost": 100,
     "resource": "gold",
@@ -2607,7 +2642,7 @@
       "will": 2,
       "max_mana": 2,
       "mana": 2,
-      "armor": 1
+      "armor": 2
     },
     "cost": 110,
     "resource": "gold",
@@ -2627,7 +2662,7 @@
     "description": "Scales from ancient leviathans",
     "modifiers": {
       "speed": 1,
-      "armor": 6
+      "armor": 7
     },
     "cost": 170,
     "resource": "gold",
@@ -2647,7 +2682,7 @@
     "description": "Masterwork Salorian headgear",
     "modifiers": {
       "speed": 2,
-      "armor": 5
+      "armor": 6
     },
     "cost": 175,
     "resource": "gold",
@@ -2688,7 +2723,7 @@
     "description": "Blood-red leather bound with dark pacts",
     "modifiers": {
       "speed": 1,
-      "armor": 6
+      "armor": 7
     },
     "cost": 170,
     "resource": "gold",
@@ -2709,7 +2744,7 @@
     "modifiers": {
       "speed": 1,
       "luck": 1,
-      "armor": 5
+      "armor": 6
     },
     "cost": 175,
     "resource": "gold",
@@ -2745,13 +2780,13 @@
     "arms": "one_handed",
     "description": "A jeweled rod, conduit for a willful mind",
     "modifiers": {
-      "will": 2,
+      "will": 3,
       "max_mana": 2,
       "mana": 2
     },
     "cost": 200,
     "resource": "gold",
-    "ability": "abilities.Melee",
+    "ability": "abilities.ChainLightning",
     "ability_changes": {},
     "grants_trait": "",
     "cures": "",
@@ -2769,9 +2804,9 @@
       "armor": 1,
       "strength": 3
     },
-    "cost": 10,
+    "cost": 17,
     "resource": "gold",
-    "ability": "abilities.Melee",
+    "ability": "abilities.Slash",
     "ability_changes": {},
     "grants_trait": "",
     "cures": "",
@@ -2786,7 +2821,7 @@
     "arms": "",
     "description": "armor made from shells",
     "modifiers": {
-      "armor": 2
+      "armor": 3
     },
     "cost": 10,
     "resource": "gold",
@@ -2805,7 +2840,7 @@
     "arms": "",
     "description": "Dwarf-forged leather armor",
     "modifiers": {
-      "armor": 4
+      "armor": 5
     },
     "cost": 40,
     "resource": "gold",
@@ -2824,7 +2859,7 @@
     "arms": "",
     "description": "A sturdy dwarf-forged helmet",
     "modifiers": {
-      "armor": 4
+      "armor": 5
     },
     "cost": 40,
     "resource": "gold",
@@ -2919,11 +2954,13 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
-      "will": 1
+      "will": 2,
+      "max_mana": 1,
+      "mana": 1
     },
     "cost": 10,
     "resource": "gold",
-    "ability": "abilities.Melee",
+    "ability": "abilities.SummonShroom",
     "ability_changes": {},
     "grants_trait": "",
     "cures": "",
@@ -2995,7 +3032,7 @@
     "modifiers": {
       "speed": 1,
       "will": 1,
-      "armor": 2
+      "armor": 3
     },
     "cost": 45,
     "resource": "gold",
@@ -3018,7 +3055,7 @@
       "will": 1,
       "max_mana": 1,
       "mana": 1,
-      "armor": 1
+      "armor": 2
     },
     "cost": 50,
     "resource": "gold",
@@ -3054,7 +3091,7 @@
     "arms": "one_handed",
     "description": "A young shoot, still green with life. It hums faintly in a caster's grip.",
     "modifiers": {
-      "will": 1
+      "will": 2
     },
     "cost": 10,
     "resource": "gold",
@@ -3092,13 +3129,13 @@
     "arms": "one_handed",
     "description": "",
     "modifiers": {
-      "will": 2,
+      "will": 3,
       "max_mana": 1,
       "mana": 1
     },
     "cost": 45,
     "resource": "gold",
-    "ability": "abilities.Melee",
+    "ability": "abilities.FrostBolt",
     "ability_changes": {},
     "grants_trait": "",
     "cures": "",
@@ -3113,7 +3150,7 @@
     "arms": "",
     "description": "Steel-plated and heavy, but unyielding",
     "modifiers": {
-      "armor": 4
+      "armor": 5
     },
     "cost": 75,
     "resource": "gold",
@@ -3170,7 +3207,7 @@
     "modifiers": {
       "speed": 1,
       "luck": 1,
-      "armor": 1
+      "armor": 3
     },
     "cost": 70,
     "resource": "gold",
@@ -3189,7 +3226,7 @@
     "arms": "",
     "description": "Salt-stained leather worn by the fearless",
     "modifiers": {
-      "armor": 3,
+      "armor": 5,
       "luck": 1
     },
     "cost": 80,
@@ -3227,7 +3264,7 @@
     "type": "cargo",
     "slot": "",
     "arms": "",
-    "description": "A severed Guthulim tentacle. Brews a Sanity Tonic.",
+    "description": "A severed tentacle. Brews a Sanity Tonic.",
     "modifiers": {},
     "cost": 15,
     "resource": "gold",
@@ -3370,7 +3407,7 @@
     "description": "Protects those with barbarous intent",
     "modifiers": {
       "strength": 2,
-      "armor": 4
+      "armor": 5
     },
     "cost": 100,
     "resource": "gold",
@@ -3390,7 +3427,7 @@
     "description": "Reeks of savage strength",
     "modifiers": {
       "strength": 3,
-      "armor": 3
+      "armor": 4
     },
     "cost": 100,
     "resource": "gold",
@@ -3410,7 +3447,7 @@
     "description": "Spiked scales glistening with toxins",
     "modifiers": {
       "strength": 2,
-      "armor": 4
+      "armor": 5
     },
     "cost": 100,
     "resource": "gold",
@@ -3431,7 +3468,7 @@
     "modifiers": {
       "speed": 1,
       "strength": 1,
-      "armor": 3
+      "armor": 4
     },
     "cost": 85,
     "resource": "gold",
@@ -3490,7 +3527,7 @@
     "arms": "",
     "description": "Fur-lined boots that hold back the cold",
     "modifiers": {
-      "armor": 1,
+      "armor": 2,
       "speed": 1
     },
     "cost": 8,
@@ -3510,7 +3547,7 @@
     "arms": "",
     "description": "",
     "modifiers": {
-      "armor": 1,
+      "armor": 2,
       "luck": 1
     },
     "cost": 5,

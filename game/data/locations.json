@@ -15,9 +15,13 @@
         "items.PoisonBomb"
       ]
     ],
+    "sells_one_of": [
+      []
+    ],
     "buys": "",
     "hires": [],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": true,
     "currency": "gold",
     "scene": "scenes/alchemist.png",
@@ -36,12 +40,17 @@
         "items.ElixirResurrect",
         "items.TonicSanity",
         "items.BlueMushroom",
-        "items.YellowMushroom"
+        "items.YellowMushroom",
+        "items.PurpleMushroom"
       ]
+    ],
+    "sells_one_of": [
+      []
     ],
     "buys": "",
     "hires": [],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": true,
     "currency": "gold",
     "scene": "scenes/baba_yaga.png",
@@ -70,11 +79,17 @@
         "items.ElixirSanctuary"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
     "buys": "equipment",
     "hires": [
       "mobs.Caridian"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/caridian_camp.png",
@@ -110,11 +125,18 @@
         "items.FaeArmor"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      [],
+      []
+    ],
     "buys": "equipment",
     "hires": [
       "mobs.Dryad"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/dryad_city.png",
@@ -146,11 +168,17 @@
         "items.ElixirFireBreath"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
     "buys": "equipment",
     "hires": [
       "mobs.Dwarf"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/dwarf_stronghold.png",
@@ -183,11 +211,17 @@
         "items.Greatsword"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
     "buys": "equipment",
     "hires": [
       "mobs.Human"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/castle.png",
@@ -215,9 +249,15 @@
         "items.MysticalBoots"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
     "buys": "cargo",
     "hires": [],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/port.png",
@@ -257,12 +297,19 @@
         "items.FaeArmor"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      [],
+      []
+    ],
     "buys": "equipment",
     "hires": [
       "mobs.Gnome",
       "mobs.Satyr"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/gnome_village.png",
@@ -294,12 +341,18 @@
         "items.WarClub"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
     "buys": "",
     "hires": [
       "mobs.Goblin",
       "mobs.Cyclops"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/goblin_city.png",
@@ -311,9 +364,11 @@
     "description": "",
     "faction": "factions.Immortals",
     "sells": [],
+    "sells_one_of": [],
     "buys": "",
     "hires": [],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "",
@@ -344,12 +399,18 @@
         "items.SanguineBlade"
       ]
     ],
-    "buys": "",
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
+    "buys": "equipment",
     "hires": [
       "mobs.Immortal",
       "mobs.Strigoi"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/undead_port.png",
@@ -380,25 +441,31 @@
         "items.SanguineBlade"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
     "buys": "",
     "hires": [
       "mobs.Immortal",
       "mobs.Strigoi"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/undead_city.png",
     "image": "locations/undead_town.png",
     "strip": false
   },
-  "locations.MerCity": {
-    "name": "Mer City",
+  "locations.MerPort": {
+    "name": "Mer Port",
     "description": "A port of the Mer people",
     "faction": "factions.Selkie",
     "sells": [
       [
-        "items.Food",
+        "items.Fish",
         "items.Potion",
         "items.ClamHelm",
         "items.ClamArmor",
@@ -415,13 +482,19 @@
         "items.Trident"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
     "buys": "equipment",
     "hires": [
       "mobs.Mer"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
-    "currency": "gold",
+    "currency": "gems",
     "scene": "scenes/merfolk.png",
     "image": "locations/mer_port.png",
     "strip": true
@@ -440,9 +513,13 @@
         "items.TonicTemperance"
       ]
     ],
+    "sells_one_of": [
+      []
+    ],
     "buys": "",
     "hires": [],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": true,
     "currency": "gold",
     "scene": "scenes/mer_wizard.png",
@@ -457,6 +534,7 @@
       [
         "items.Food",
         "items.Rum",
+        "items.Shovel",
         "items.Musket",
         "items.NavigatorsHat",
         "items.NavigatorsJacket"
@@ -474,12 +552,37 @@
         "items.ElixirBerserk"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
     "buys": "",
     "hires": [
-      "mobs.Human",
       "mobs.Pirate"
     ],
-    "hires_one_of": [],
+    "hires_one_of": [
+      "mobs.Human",
+      "mobs.Alchemist",
+      "mobs.Dwarf",
+      "mobs.Amazon",
+      "mobs.Salorian",
+      "mobs.Mer",
+      "mobs.Siren",
+      "mobs.Caridian",
+      "mobs.Dryad",
+      "mobs.Gnome",
+      "mobs.Slaad",
+      "mobs.Satyr",
+      "mobs.Goblin",
+      "mobs.Shryke",
+      "mobs.Cyclops",
+      "mobs.Immortal",
+      "mobs.Skeleton",
+      "mobs.Strigoi",
+      "mobs.Necromancer"
+    ],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/pirate_cove.png",
@@ -490,7 +593,41 @@
     "name": "Pirate Tavern",
     "description": "Ramshackle tavern, the smell of rum and sweat fills the air.",
     "faction": "factions.Pirates",
-    "sells": [],
+    "sells": [
+      [
+        "items.Food",
+        "items.Rum",
+        "items.Shovel",
+        "items.Potion"
+      ]
+    ],
+    "sells_one_of": [
+      [
+        "items.ElixirFrostBreath",
+        "items.ElixirFrostBolt",
+        "items.ElixirIce",
+        "items.ElixirFireBreath",
+        "items.ElixirCharge",
+        "items.ElixirWhirlwind",
+        "items.ElixirBerserk",
+        "items.ElixirEarthshatter",
+        "items.ElixirHaste",
+        "items.ElixirLightning",
+        "items.ElixirHealth",
+        "items.ElixirArrow",
+        "items.ElixirShield",
+        "items.ElixirPoisonBurst",
+        "items.ElixirRaiseUndead",
+        "items.ElixirFireBall",
+        "items.ElixirGeyser",
+        "items.ElixirTorrent",
+        "items.ElixirStormpearl",
+        "items.ElixirResurrect",
+        "items.ElixirFear",
+        "items.ElixirInspire",
+        "items.ElixirSanctuary"
+      ]
+    ],
     "buys": "equipment",
     "hires": [
       "mobs.Pirate"
@@ -516,6 +653,7 @@
       "mobs.Strigoi",
       "mobs.Necromancer"
     ],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/tavern.png",
@@ -547,11 +685,17 @@
         "items.SalorianArmor"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      []
+    ],
     "buys": "cargo",
     "hires": [
       "mobs.Salorian"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/salorian_village.png",
@@ -571,12 +715,17 @@
         "items.TonicCourage",
         "items.RedMushroom",
         "items.BlueMushroom",
-        "items.YellowMushroom"
+        "items.YellowMushroom",
+        "items.PurpleMushroom"
       ]
+    ],
+    "sells_one_of": [
+      []
     ],
     "buys": "",
     "hires": [],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": true,
     "currency": "gold",
     "scene": "scenes/shaman.png",
@@ -606,9 +755,16 @@
         "items.DragonsPowder"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      [],
+      []
+    ],
     "buys": "cargo",
     "hires": [],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "food",
     "scene": "scenes/shryke_port.png",
@@ -641,11 +797,18 @@
         "items.ElixirWhirlwind"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      [],
+      []
+    ],
     "buys": "equipment",
     "hires": [
       "mobs.Shryke"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "food",
     "scene": "scenes/shryke_village.png",
@@ -685,11 +848,18 @@
         "items.FaeArmor"
       ]
     ],
+    "sells_one_of": [
+      [],
+      [],
+      [],
+      []
+    ],
     "buys": "equipment",
     "hires": [
       "mobs.Slaad"
     ],
     "hires_one_of": [],
+    "hires_two_of": [],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/slaad_pad.png",
@@ -726,12 +896,32 @@
         "items.PirateHat"
       ]
     ],
-    "buys": "cargo",
-    "hires": [
-      "mobs.Salorian",
-      "mobs.Amazon"
+    "sells_one_of": [
+      [],
+      [],
+      []
     ],
+    "buys": "cargo",
+    "hires": [],
     "hires_one_of": [],
+    "hires_two_of": [
+      "mobs.Human",
+      "mobs.Dwarf",
+      "mobs.Alchemist",
+      "mobs.Amazon",
+      "mobs.Dryad",
+      "mobs.Gnome",
+      "mobs.Slaad",
+      "mobs.Satyr",
+      "mobs.Goblin",
+      "mobs.Shryke",
+      "mobs.Cyclops",
+      "mobs.Immortal",
+      "mobs.Skeleton",
+      "mobs.Strigoi",
+      "mobs.Necromancer",
+      "mobs.Pirate"
+    ],
     "brews": false,
     "currency": "gold",
     "scene": "scenes/whaling_port.png",

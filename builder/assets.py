@@ -238,7 +238,7 @@ def extract_fonts(problems):
     for font in config.FONTS:
         if not font["publish"]:
             continue
-        source = os.path.join(config.GAME_IMAGES, font["file"])
+        source = os.path.join(config.GAME_FONTS, font["file"])
         if not os.path.isfile(source):
             problems.append("game font not found: %s" % font["file"])
             continue

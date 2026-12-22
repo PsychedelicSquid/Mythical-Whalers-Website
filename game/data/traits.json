@@ -71,16 +71,6 @@
     "offered_at_level_up": true,
     "image": "traits/eagle_eye.png"
   },
-  "traits.Frail": {
-    "name": "Frail",
-    "description": "Decreases crewmates maximum health.",
-    "modifiers": {
-      "max_hp": -1
-    },
-    "max_level": 3,
-    "offered_at_level_up": false,
-    "image": "traits/frail.png"
-  },
   "traits.Glutton": {
     "name": "Glutton",
     "description": "Increases food consumption by 1",
@@ -93,7 +83,7 @@
     "name": "Hearty",
     "description": "Increases Max health",
     "modifiers": {
-      "max_hp": 2
+      "max_hp": 3
     },
     "max_level": 99,
     "offered_at_level_up": true,
@@ -106,6 +96,24 @@
     "max_level": 3,
     "offered_at_level_up": true,
     "image": "traits/heroic.png"
+  },
+  "traits.Injured": {
+    "name": "Injured",
+    "description": "Decreases Speed until fully healed",
+    "modifiers": {
+      "speed": -1
+    },
+    "max_level": 1,
+    "offered_at_level_up": false,
+    "image": "traits/injured.png"
+  },
+  "traits.LifeSteal": {
+    "name": "Life Steal",
+    "description": "Melee kills restore 2 HP",
+    "modifiers": {},
+    "max_level": 3,
+    "offered_at_level_up": true,
+    "image": "traits/life_steal.png"
   },
   "traits.Lucky": {
     "name": "Lucky",
@@ -145,7 +153,7 @@
   },
   "traits.Necromancer": {
     "name": "Necromancer",
-    "description": "Summoned undead gain +2 HP and +1 Strength",
+    "description": "Summoned undead gain +2 HP, +1 Strength and +1 Speed",
     "modifiers": {},
     "max_level": 3,
     "offered_at_level_up": true,
@@ -205,6 +213,14 @@
     "offered_at_level_up": false,
     "image": "traits/sick.png"
   },
+  "traits.SoulSteal": {
+    "name": "Soul Steal",
+    "description": "Melee kills restore 1 mana",
+    "modifiers": {},
+    "max_level": 3,
+    "offered_at_level_up": true,
+    "image": "traits/mana_steal.png"
+  },
   "traits.Steady": {
     "name": "Steady",
     "description": "Can shoot even with enemies at arm's reach",
@@ -240,6 +256,16 @@
     "max_level": 3,
     "offered_at_level_up": true,
     "image": "traits/surgeon.png"
+  },
+  "traits.Tireless": {
+    "name": "Tireless",
+    "description": "A bonus stamina that is used once a battle",
+    "modifiers": {
+      "bonus_stamina": 1
+    },
+    "max_level": 1,
+    "offered_at_level_up": true,
+    "image": "traits/tireless.png"
   },
   "traits.Tremor": {
     "name": "Tremor",

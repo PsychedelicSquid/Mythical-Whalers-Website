@@ -11,6 +11,7 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/arrow/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/abilities/backstab/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/bash/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/berserker/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/bite/</loc></url>
@@ -50,9 +51,11 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/resurrect/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/sanctuary/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/shock/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/abilities/slash/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/smash/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/sting/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/stormpearl/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/abilities/summon-shroom/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/throw-harpoon/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/throw-pearl/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/abilities/thrust/</loc></url>
@@ -154,6 +157,7 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/cargo/fish/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/cargo/food/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/cargo/hearty-stew/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/cargo/imperial-gems/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/cargo/iron-bar/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/cargo/ivory/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/cargo/living-wood/</loc></url>
@@ -194,6 +198,7 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/consumables/juggernaut-elixir/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/consumables/necromancers-elixir/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/consumables/phantom-elixir/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/consumables/purple-mushroom/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/consumables/rallying-elixir/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/consumables/red-mushroom/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/consumables/resurrection-elixir/</loc></url>
@@ -253,7 +258,7 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/locations/graveyard/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/locations/immortals-port/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/locations/immortals-town/</loc></url>
-  <url><loc>https://www.mythicalwhalers.com/wiki/locations/mer-city/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/locations/mer-port/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/locations/mer-tower/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/locations/pirate-cove/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/locations/pirate-tavern/</loc></url>
@@ -280,6 +285,7 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/dragon/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/eel/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/fly/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/mobs/frost-yeti/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/glidefin/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/goblin-captain/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/goliath/</loc></url>
@@ -294,6 +300,7 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/mimic/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/minotaur/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/mire-quill/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/mobs/mushroom-minion/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/mystique/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/narwhal/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/piranha/</loc></url>
@@ -313,9 +320,9 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/spike-back/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/spiny-spider/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/tentacle/</loc></url>
-  <url><loc>https://www.mythicalwhalers.com/wiki/mobs/turtle/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/visk/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/mobs/yeti/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/mobs/zaratan/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/ship-upgrades/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/ship-upgrades/dead-mans-lamp/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/ship-upgrades/iron-prow/</loc></url>
@@ -345,10 +352,11 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/cryomancer/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/drunk/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/eagle-eye/</loc></url>
-  <url><loc>https://www.mythicalwhalers.com/wiki/traits/frail/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/glutton/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/hearty/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/heroic/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/traits/injured/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/traits/life-steal/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/lucky/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/marksman/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/mystic/</loc></url>
@@ -360,10 +368,12 @@
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/priest/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/pyromancer/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/sick/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/traits/soul-steal/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/steady/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/stone-skin/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/strong/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/surgeon/</loc></url>
+  <url><loc>https://www.mythicalwhalers.com/wiki/traits/tireless/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/tremor/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/willful/</loc></url>
   <url><loc>https://www.mythicalwhalers.com/wiki/traits/wisdom/</loc></url>
